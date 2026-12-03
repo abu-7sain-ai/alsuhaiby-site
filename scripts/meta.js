@@ -5,7 +5,9 @@
 //     views, likes, comment count, shares, saves, duration, publish time, caption, hashtags → meta.json[id].stats / .details,
 //     each with source 'yt-dlp' and the capture date. ~3 s per call, 1 s + 0–2 s apart. Done = meta.json[id].numbersAt.
 //
-//   COMMENTS (`npm run comments`, desktop shortcut «تعليقات الصهيبي»): slow background project, runs only when he starts it.
+//   COMMENTS — CANCELLED 2026-12-03 (the npm script, bat and shortcut are removed; `--part=comments` is refused below). The code in this
+//   file for that part is dead and kept only for reference; the old files are in alsuhaiby-library/archive/comments-zernio-2026-11/.
+//   (original description follows) slow background project, runs only when he starts it.
 //     Zernio (asked by video id, works for old videos too) → comments/<id>.json; Instagram posts matched to TikTok videos by
 //     caption + date get their link, numbers and comments too. Done = meta.json[id].comments.capturedAt.
 //     Zernio's real limit for comment reads is 1,800 per hour (measured 2026-11-10; its general docs say 60/min): calls are

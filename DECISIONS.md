@@ -144,3 +144,10 @@
 
 ## No make specialisation (owner, 2026-11-27)
 1. محمد is a car mechanic, full stop. No page, meta tag, prompt or translation may say or imply he or the garage specialises in any make or country of cars. Removed from Home.astro (5 languages), about.astro and the writing/review prompts.
+
+## Checkpoint 2026-12-03 — what changed and what it replaces
+1. Comments pull CANCELLED (owner): supersedes «2026-11-10 — Numbers + comments pass» points 1, 4 (comments part), 5 (IG comments), 7 (comments later) and 8–9. Numbers (`npm run numbers`) stay. The 16 files are in the library's `archive/comments-zernio-2026-11/`.
+2. View counts are not shown to visitors. The data field, the JSON-LD counter and all sorts by views stay (points on «highest views first» above are still true).
+3. CPU temperature: OFF and the indicator hidden (consistent with the 2026-11-08 decision); only the overheating signal remains.
+4. engagement/ belongs to the content-writing project and lives in its own private repo `abu-7sain-ai/alsuhaiby-engagement`. A shared write lock was added and removed the same day (nothing is shared any more); pull --rebase before push stays.
+5. `rejected-videos.{json,md}` in the library are generated from the ledger by `scripts/rejected.js` (also at the end of the daily job); Arabic reasons are automatic.
