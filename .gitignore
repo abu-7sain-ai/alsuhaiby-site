@@ -17,3 +17,8 @@ data/run-*.out
 data/run-test-*
 data/prep-burst.json
 data/prep-supervisor.json
+
+__pycache__/
+*.pyc
+.env.local
+.env.*

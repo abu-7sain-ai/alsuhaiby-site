@@ -3,3 +3,4 @@
 2026-12-03: alsuhaiby-audit-daily re-enabled; no errors.
 2026-12-03 checkpoint: full suite green; fixed doc contradictions; no errors. (node --test scripts/ as a directory fails on Node 24, run files explicitly.)
 2026-12-03 clean-up: no errors; no admin dialog.
+2026-12-03 security scan: no errors; findings: 0 secrets; 3 high npm (dev-only).
