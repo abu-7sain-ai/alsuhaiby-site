@@ -2,3 +2,4 @@
 2026-12-03 separation: no errors. 7700624596956957973 confirmed audio-only (no picture) so it stays deferred.
 2026-12-03: alsuhaiby-audit-daily re-enabled; no errors.
 2026-12-03 checkpoint: full suite green; fixed doc contradictions; no errors. (node --test scripts/ as a directory fails on Node 24, run files explicitly.)
+2026-12-03 clean-up: no errors; no admin dialog.
