@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-03T04:50:14.491Z",
+  "note": "owner 2026-12-03: one retry attempt each; 7272067841321389320 reconciled to merged (already embedded in a live page, audited)",
+  "before": {
+    "7236825112916299010": {
+      "status": "deferred",
+      "step": "reviewing",
+      "reason": "Unexpected non-whitespace character after JSON at position 1053 (line 2 column 1)",
+      "line": "night",
+      "deferredAt": "2026-11-11T16:47:12.049Z",
+      "at": "2026-11-11T16:47:12.051Z",
+      "prevStep": "analyzing",
+      "prevReason": "fetch failed"
+    },
+    "7377067941654826247": {
+      "status": "deferred",
+      "step": "analyzing",
+      "reason": "Unexpected end of JSON input",
+      "line": "night",
+      "deferredAt": "2026-11-11T14:06:02.303Z",
+      "at": "2026-11-11T14:06:02.312Z"
+    },
+    "7560760198193859847": {
+      "status": "deferred",
+      "step": "analyzing",
+      "reason": "Unexpected end of JSON input",
+      "line": "night",
+      "deferredAt": "2026-11-12T01:51:53.190Z",
+      "at": "2026-11-12T01:51:53.194Z"
+    },
+    "7390435980932697351": {
+      "status": "deferred",
+      "step": "analyzing",
+      "reason": "Expected ',' or ']' after array element in JSON at position 3624 (line 13 column 6)",
+      "line": "night",
+      "deferredAt": "2026-11-12T02:01:32.527Z",
+      "at": "2026-11-12T02:01:32.531Z"
+    },
+    "7670981849702731028": {
+      "status": "deferred",
+      "step": "analyzing",
+      "reason": "Expected ',' or ']' after array element in JSON at position 905 (line 13 column 6)",
+      "line": "night",
+      "deferredAt": "2026-11-12T08:28:26.554Z",
+      "at": "2026-11-12T08:28:26.557Z"
+    },
+    "7700624596956957973": {
+      "status": "deferred",
+      "step": "reviewing",
+      "reason": "Command failed: ffmpeg -y -loglevel error -nostdin -ss 1.5 -i C:\\Users\\HP\\Videos\\alsuhaiby-downloads\\7700624596956957973.mp4 -frames:v 1 -vf scale=576:-2 -c:v libwebp -quality 68 C:\\Users\\HP\\Desktop\\alsuhaiby-site\\queue\\.tmp-7700624596956957973\\7700624596956957973.webp\n[out#0/webp @ 000002eb0730d500",
+      "line": "night",
+      "deferredAt": "2026-11-12T08:39:36.740Z",
+      "at": "2026-11-12T08:39:36.743Z"
+    },
+    "7272067841321389320": {
+      "status": "deferred",
+      "page": "سكان-سيارتي-ثقيل-أسباب",
+      "reason": "git push failed in alsuhaiby-library: fatal: unable to access 'https://github.com/abu-7sain-ai/alsuhaiby-library.git/': Recv failure: Connection was reset\n",
+      "line": "night",
+      "at": "2026-11-11T13:05:50.928Z",
+      "step": "pushing",
+      "deferredAt": "2026-11-11T13:05:50.925Z"
+    }
+  }
+}

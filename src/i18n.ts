@@ -60,7 +60,7 @@ const UI = {
     latest: 'آخر الفيديوهات', popular: 'أكثر المواضيع بحثًا', watch: 'شغّل الفيديو',
     otherPlatforms: 'نفس الفيديو على', otherVideos: 'فيديوهات أخرى عن نفس الموضوع',
     faq: 'أسئلة وأجوبة', related: 'فيديوهات مرتبطة', published: 'تاريخ النشر', updated: 'آخر تحديث',
-    views: 'مشاهدة', searchPlaceholder: 'اكتب العطل اللي عندك… مثل: السيارة ترجف', noResults: 'ما لقينا شي، جرّب كلمة ثانية.',
+    searchPlaceholder: 'اكتب العطل اللي عندك… مثل: السيارة ترجف', noResults: 'ما لقينا شي، جرّب كلمة ثانية.',
     allTopics: 'كل المواضيع', bySystem: 'حسب نظام السيارة', byBrand: 'حسب الماركة', language: 'اللغة', summary: 'الخلاصة',
   },
   en: {
@@ -68,7 +68,7 @@ const UI = {
     latest: 'Latest videos', popular: 'Most searched topics', watch: 'Play video',
     otherPlatforms: 'Same video on', otherVideos: 'More videos on this topic',
     faq: 'Questions and answers', related: 'Related videos', published: 'Published', updated: 'Updated',
-    views: 'views', searchPlaceholder: 'Describe your car problem…', noResults: 'Nothing found, try another word.',
+    searchPlaceholder: 'Describe your car problem…', noResults: 'Nothing found, try another word.',
     allTopics: 'All topics', bySystem: 'By car system', byBrand: 'By brand', language: 'Language', summary: 'In short',
   },
   fr: {
@@ -76,7 +76,7 @@ const UI = {
     latest: 'Dernières vidéos', popular: 'Sujets les plus recherchés', watch: 'Lire la vidéo',
     otherPlatforms: 'Même vidéo sur', otherVideos: 'Autres vidéos sur ce sujet',
     faq: 'Questions et réponses', related: 'Vidéos liées', published: 'Publié le', updated: 'Mis à jour le',
-    views: 'vues', searchPlaceholder: 'Décrivez la panne…', noResults: 'Aucun résultat, essayez un autre mot.',
+    searchPlaceholder: 'Décrivez la panne…', noResults: 'Aucun résultat, essayez un autre mot.',
     allTopics: 'Tous les sujets', bySystem: 'Par système', byBrand: 'Par marque', language: 'Langue', summary: 'En bref',
   },
   es: {
@@ -84,7 +84,7 @@ const UI = {
     latest: 'Últimos vídeos', popular: 'Temas más buscados', watch: 'Ver vídeo',
     otherPlatforms: 'El mismo vídeo en', otherVideos: 'Más vídeos sobre este tema',
     faq: 'Preguntas y respuestas', related: 'Vídeos relacionados', published: 'Publicado', updated: 'Actualizado',
-    views: 'visualizaciones', searchPlaceholder: 'Describe la avería…', noResults: 'Sin resultados, prueba otra palabra.',
+    searchPlaceholder: 'Describe la avería…', noResults: 'Sin resultados, prueba otra palabra.',
     allTopics: 'Todos los temas', bySystem: 'Por sistema', byBrand: 'Por marca', language: 'Idioma', summary: 'En resumen',
   },
   ur: {
@@ -92,7 +92,7 @@ const UI = {
     latest: 'تازہ ویڈیوز', popular: 'سب سے زیادہ تلاش کیے گئے موضوعات', watch: 'ویڈیو چلائیں',
     otherPlatforms: 'یہی ویڈیو', otherVideos: 'اسی موضوع پر مزید ویڈیوز',
     faq: 'سوال و جواب', related: 'متعلقہ ویڈیوز', published: 'شائع', updated: 'تازہ کاری',
-    views: 'ویوز', searchPlaceholder: 'گاڑی کا مسئلہ لکھیں…', noResults: 'کچھ نہیں ملا، دوسرا لفظ آزمائیں۔',
+    searchPlaceholder: 'گاڑی کا مسئلہ لکھیں…', noResults: 'کچھ نہیں ملا، دوسرا لفظ آزمائیں۔',
     allTopics: 'تمام موضوعات', bySystem: 'گاڑی کے نظام کے لحاظ سے', byBrand: 'برانڈ کے لحاظ سے', language: 'زبان', summary: 'خلاصہ',
   },
 };
@@ -114,11 +114,3 @@ export function formatDate(d: Date, lang: Lang) {
   return d.toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-export function formatViews(n: number, lang: Lang) {
-  if (lang === 'ar') {
-    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')} مليون`;
-    if (n >= 1000) return `${Math.round(n / 1000)} ألف`;
-    return String(n);
-  }
-  return new Intl.NumberFormat(lang, { notation: 'compact' }).format(n);
-}

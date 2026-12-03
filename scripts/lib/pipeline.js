@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { ROOT, LIB_DIR, DOWNLOAD_DIR, MODEL, readJson, writeJson, writeFileAtomic, withLock, cachePath, chat, loadLedger, DONE, videoIndex } from './common.js';
+import { sleepSync, ROOT, LIB_DIR, DOWNLOAD_DIR, MODEL, readJson, writeJson, writeFileAtomic, withLock, cachePath, chat, loadLedger, DONE, videoIndex } from './common.js';
 import { images, uploadVideo, pageMarkdown, addOtherVideo, pageIndex, slugify, clean, duration, QUEUE, PAGES_AR } from './page.js';
 import { assertPublishable, publishData, auditData, isAudited, PublishBlockedError } from './publishable.js';
 
@@ -186,7 +186,35 @@ const UNION = {
   'ledger.json': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) if (!o[k] || (v.at || '') >= (o[k].at || '')) o[k] = v; return o; },
   'library.json': (a, b) => { const m = new Map((a.videos || []).map((v) => [v.id, v])); for (const v of b.videos || []) m.set(v.id, { ...m.get(v.id), ...v }); return { ...a, ...b, videos: [...m.values()] }; },
 };
-export function gitSync(cwd, paths, message, opts = {}) { return withLock(`git-${path.basename(cwd)}`, () => gitSyncNow(cwd, paths, message, opts)); }
+// Shared write lock on the library repo: two projects commit there. One named lock file at the repo root (never inside engagement/),
+// untracked (.git/info/exclude) so it is never committed. Wait up to 60 s; if still held, set the item aside (it stays in the working tree and goes out with the next sync) and carry on.
+export const LIB_LOCK_NAME = '.alsuhaiby-write.lock';
+const LOCK_WAIT_MS = 60e3, LOCK_STALE_MS = 10 * 60e3;
+function takeLibLock(cwd) {
+  const f = path.join(cwd, LIB_LOCK_NAME), t0 = Date.now();
+  try { const ex = path.join(cwd, '.git', 'info', 'exclude'); const cur = fs.existsSync(ex) ? fs.readFileSync(ex, 'utf8') : ''; if (!cur.includes(LIB_LOCK_NAME)) fs.appendFileSync(ex, (cur && !cur.endsWith(os.EOL) ? os.EOL : '') + LIB_LOCK_NAME + os.EOL); } catch {}
+  for (;;) {
+    try { fs.writeFileSync(f, JSON.stringify({ pid: process.pid, by: 'alsuhaiby-site', at: new Date().toISOString() }), { flag: 'wx' }); return true; } catch (e) {
+      if (e.code !== 'EEXIST') return true; // cannot make the file (read-only disk etc.): do not block the work on it
+      try { if (Date.now() - fs.statSync(f).mtimeMs > LOCK_STALE_MS) { fs.rmSync(f, { force: true }); continue; } } catch { continue; }
+      try { const o = JSON.parse(fs.readFileSync(f, 'utf8')); if (o.pid && o.pid !== process.pid && o.by === 'alsuhaiby-site') { let alive = true; try { process.kill(o.pid, 0); } catch (k) { alive = k.code === 'EPERM'; } if (!alive) { fs.rmSync(f, { force: true }); continue; } } } catch {}
+      if (Date.now() - t0 > LOCK_WAIT_MS) return false;
+      sleepSync(250);
+    }
+  }
+}
+const dropLibLock = (cwd) => { try { fs.rmSync(path.join(cwd, LIB_LOCK_NAME), { force: true }); } catch {} };
+export function gitSync(cwd, paths, message, opts = {}) {
+  return withLock(`git-${path.basename(cwd)}`, () => {
+    if (path.resolve(cwd) !== path.resolve(LIB_DIR)) return gitSyncNow(cwd, paths, message, opts);
+    if (!takeLibLock(cwd)) { console.warn(`  ! library write lock held for 60 s — set aside: "${message}" (stays in the working tree for the next sync)`); try { appendLockSkip(message); } catch {} return false; }
+    try { return gitSyncNow(cwd, paths, message, opts); } finally { dropLibLock(cwd); }
+  });
+}
+function appendLockSkip(message) {
+  const f = path.join(LIB_DIR, 'lock-skipped.json'); const a = fs.existsSync(f) ? readJson(f, []) : [];
+  a.push({ at: new Date().toISOString(), message }); writeJson(f, a.slice(-200));
+}
 function gitSyncNow(cwd, paths, message, { push = true } = {}) {
   const mine = {};
   for (const f of Object.keys(UNION)) if (fs.existsSync(path.join(cwd, f))) mine[f] = readJson(path.join(cwd, f));
@@ -197,7 +225,7 @@ function gitSyncNow(cwd, paths, message, { push = true } = {}) {
   if (!push) return staged;
   // nothing new, but earlier commits may still wait for a push (the site is pushed every 10 videos): push them now
   if (!staged) { let ahead = 0; try { ahead = Number(git(cwd, 'rev-list', '--count', '@{u}..HEAD')); } catch {} if (!ahead) return false; }
-  for (let i = 1; i <= 1; i++) { // NEVER WAIT: one try; a push that fails stays committed and goes out with the next push
+  for (let i = 1; i <= 2; i++) { // pull --rebase right before every push; if the push is rejected, one more fresh pull + push, then give up (stays committed, goes out with the next push)
     try {
       git(cwd, 'pull', '-q', '--rebase', '--autostash', '-X', 'theirs');
       const fixed = [];
@@ -213,7 +241,7 @@ function gitSyncNow(cwd, paths, message, { push = true } = {}) {
       return true;
     } catch (e) {
       try { git(cwd, 'rebase', '--abort'); } catch {}
-      if (i === 1) throw new Error(`git push failed in ${path.basename(cwd)}: ${String(e.stderr || e.message).slice(0, 300)}`);
+      if (i === 2) throw new Error(`git push failed in ${path.basename(cwd)}: ${String(e.stderr || e.message).slice(0, 300)}`);
     }
   }
 }

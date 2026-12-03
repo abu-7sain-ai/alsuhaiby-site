@@ -93,5 +93,123 @@
   "queueWaiting": 55,
   "publishPerDay": 7,
   "videosAnalyzed": 742,
-  "archiveLeft": 13
+  "archiveLeft": 13,
+  "lastNight": {
+    "startedAt": "2026-12-03T04:50:19.607Z",
+    "updatedAt": "2026-12-03T04:56:02.664Z",
+    "minutes": 6,
+    "concurrency": 3,
+    "processed": 6,
+    "written": 1,
+    "merged": 3,
+    "skipped": 0,
+    "held": 0,
+    "failed": 2,
+    "discarded": 0,
+    "perHour": 63,
+    "writtenPerHour": 10.5,
+    "archiveLeft": 0,
+    "queueWaiting": 57,
+    "hardStop": "2026-12-03T06:30:19.607Z",
+    "running": false,
+    "stopped": null,
+    "locks": {
+      "run-state": {
+        "taken": 8,
+        "waited": 6,
+        "waitMs": 6,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "ledger": {
+        "taken": 6,
+        "waited": 3,
+        "waitMs": 3,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "git-alsuhaiby-library": {
+        "taken": 7,
+        "waited": 3,
+        "waitMs": 4,
+        "maxWaitMs": 2,
+        "stale": 0
+      },
+      "spend": {
+        "taken": 14,
+        "waited": 11,
+        "waitMs": 11,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "queue": {
+        "taken": 4,
+        "waited": 1,
+        "waitMs": 1,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "git-alsuhaiby-site": {
+        "taken": 5,
+        "waited": 2,
+        "waitMs": 2,
+        "maxWaitMs": 1,
+        "stale": 0
+      }
+    },
+    "timings": [
+      {
+        "id": "7377067941654826247",
+        "startedAt": "2026-12-03T04:50:29.918Z",
+        "minutes": 0.3,
+        "result": "merge-held"
+      },
+      {
+        "id": "7560760198193859847",
+        "startedAt": "2026-12-03T04:50:38.159Z",
+        "minutes": 0.4,
+        "result": "merge-held"
+      },
+      {
+        "id": "7670981849702731028",
+        "startedAt": "2026-12-03T04:51:01.720Z",
+        "minutes": 0.4,
+        "result": "merge-held"
+      },
+      {
+        "id": "7390435980932697351",
+        "startedAt": "2026-12-03T04:50:51.801Z",
+        "minutes": 5,
+        "result": "queued"
+      }
+    ],
+    "stopReason": null,
+    "stoppedAt": "2026-12-03T04:56:02.664Z",
+    "details": {
+      "queued": [
+        "سيارتي-ما-تطوف-السبب-السويتش (1307 words, 47/60)"
+      ],
+      "merged": [
+        "7377067941654826247 → صبغة-سيارتي-انخدشت-بعد-الغسيل (held: live page)",
+        "7560760198193859847 → سيارتي-تسحب-بنزين-برمجة-التوفير (held: live page)",
+        "7670981849702731028 → باب-سيارتي-يوصوص-تزييت-المفاصل (held: live page)"
+      ],
+      "skipped": [],
+      "held": [],
+      "failed": [
+        {
+          "id": "7236825112916299010",
+          "step": "downloading",
+          "reason": "ERROR: [TikTok] 7236825112916299010: Your IP address is blocked from accessing this post"
+        },
+        {
+          "id": "7700624596956957973",
+          "step": "reviewing",
+          "reason": "Command failed: ffmpeg -y -loglevel error -nostdin -ss 1.5 -i C:\\Users\\HP\\Desktop\\alsuhaiby\\media\\downloads\\7700624596956957973.mp4 -frames:v 1 -vf scale=576:-2"
+        }
+      ],
+      "discarded": []
+    },
+    "at": "2026-12-03T04:56:02.707Z"
+  }
 }

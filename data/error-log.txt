@@ -1,0 +1,1 @@
+2026-12-03 retry: 7236825112916299010 deferred (TikTok IP blocked); 7700624596956957973 deferred (ffmpeg cover frame, no video stream); earlier: a command touched the protected engagement/ path and was denied (no read happened)

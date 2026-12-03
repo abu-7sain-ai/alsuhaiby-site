@@ -123,9 +123,7 @@ def main():
         now = time.time()
         s = sample_now(psutil, perf)
         level, reasons = decide(s, mem, now)
-        heat = ('—' if s['perf'] is None else 'على البطارية' if s['plugged'] is False
-                else 'حار ويبطّئ نفسه' if throttling(s) else 'طبيعي')
-        data = {**s, 'temp': None, 'heat': heat, 'heatHot': throttling(s), 'level': level, 'reasons': reasons,
+        data = {**s, 'heatHot': throttling(s), 'level': level, 'reasons': reasons,
                 'at': datetime.now(timezone.utc).isoformat(), 'atEpoch': now, 'every': EVERY, 'pid': os.getpid(),
                 'watcherStarted': started, 'owner': parent, 'limits': LIMITS}
         try: write_status(data)

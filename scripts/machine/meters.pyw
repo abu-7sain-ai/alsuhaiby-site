@@ -1,6 +1,6 @@
 # meters.pyw — «عدّادات الجهاز»: a DESKTOP WIDGET (his choice 2026-11-09), updated every 2 s. Not always-on-top: it is pinned
 # into the desktop layer itself (on the wallpaper, under the icons, behind every normal window; seen with Win+D).
-# Shows CPU, free RAM, free disk, network, heat (overheating signal: busy CPU below its base clock; no real degrees here), the guard's level (from watcher.py → data/machine.json)
+# Shows CPU, free RAM, free disk, network, the guard's level (no temperature row: this machine gives no reliable CPU reading, owner 2026-12-03) (from watcher.py → data/machine.json)
 # and what the pipeline is doing right now (data/run-stage.json, written by night.js / write.js) + how many are left.
 # Two modes, chosen automatically (data/meters-pos.json → mode):
 #  'desktop' — a child of the desktop window (Progman), between the wallpaper and the icons. Only where Windows can draw an
@@ -188,7 +188,7 @@ class Meters:
         r.overrideredirect(True); r.configure(bg=BG)  # frameless, no title bar; NOT topmost
         self.vals = {}
         rows = [('cpu', 'المعالج'), ('ram', 'الذاكرة الفاضية'), ('disk', 'المساحة الفاضية'), ('net', 'الشبكة'),
-                ('temp', 'الحرارة'), ('guard', 'حماية الجهاز'), ('job', 'الشغل الحين'), ('left', 'الباقي')]
+                ('guard', 'حماية الجهاز'), ('job', 'الشغل الحين'), ('left', 'الباقي')]
         for i, (k, label) in enumerate(rows):
             if k == 'guard':
                 tk.Frame(r, bg='#2a2d34', height=1).grid(row=2 * i - 1 if i else 0, column=0, columnspan=2, sticky='ew', padx=8, pady=3)
@@ -200,7 +200,7 @@ class Meters:
         # fixed size: measured once with the longest texts, so the widget never changes width (a width change would shift it
         # on the mirrored Arabic desktop, and it would not reopen in exactly the same place)
         longest = {'cpu': '100%', 'ram': '99.9 / 99 GB', 'disk': '9999 GB', 'net': '↓ 999.9   ↑ 999.9 MB/s',
-                   'temp': 'حار ويبطّئ نفسه', 'guard': 'المراقب مو شغّال', 'job': 'تشغيل الليل: يحلّل الفيديو', 'left': '9999'}
+                   'guard': 'المراقب مو شغّال', 'job': 'تشغيل الليل: يحلّل الفيديو', 'left': '9999'}
         for k, t in longest.items(): self.vals[k].config(text=t)
         r.update_idletasks()
         r.geometry(f'{r.winfo_reqwidth() + 8}x{r.winfo_reqheight()}')
@@ -354,12 +354,8 @@ class Meters:
             self.set('net', f'↓ {down:.1f}   ↑ {up:.1f} MB/s')
             m = read(MACHINE)
             fresh = bool(m and time.time() - m.get('atEpoch', 0) < 120)
-            # heat signal (no real temperature on this machine): from the watcher. Arabic only — a number on the same line
-            # scrambles the right-to-left order in this window (the CPU speed is in data/machine.json → perf)
-            if fresh and m.get('heat'):
-                self.set('temp', m['heat'], RED if m.get('heatHot') else DIM if m['heat'] in ('—', 'على البطارية') else GREEN)
-            else:
-                self.set('temp', '—', DIM)
+            # no temperature row (owner 2026-12-03): this machine's thermal zones are flat firmware values (28/30/10 °C even at 100% CPU),
+            # so any status word here would be a false reading. The throttling guard still works inside watcher.py.
             lvl = m.get('level') if fresh else 'unknown'
             text, color = LEVEL.get(lvl, LEVEL['unknown'])
             self.set('guard', text, color)

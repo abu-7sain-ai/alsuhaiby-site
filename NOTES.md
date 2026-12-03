@@ -123,3 +123,10 @@ UptimeRobot: monitor on https://alsuhaiby.com every 5 min with EMAIL alerts.
 - Archive: 683 videos left (true count from the ledger), handled by `npm run night`. The queue is EMPTY after the test: run `npm run night` or the 02:00 run sends ⚠️ «الطابور فاضي».
 - Cloud download of new videos works (7 Nov: video 7705128543423974677 downloaded on GitHub and merged into «سيارتي ترجف وهي واقفة»).
 - `review.ar.json` → `factCheck` note: Claude sometimes leaves it empty (the verdicts and notes are there).
+
+## 2026-12-03 — retry of the 7 deferred, views removed, heat hidden, library lock
+- Retry (one attempt each): 7272067841321389320 reconciled → merged (already embedded in a live page); 7377067941654826247, 7560760198193859847, 7670981849702731028 → merge-held (duplicates of live pages, daily job applies them); 7390435980932697351 → written, queued, audited (explain); 7236825112916299010 stays deferred (TikTok: IP blocked for this post); 7700624596956957973 stays deferred (ffmpeg cannot extract a cover frame: no video stream). No second retry. Record: data/deferred-retry-2026-12-03.json.
+- The 13 «skipped» videos stay skipped; nothing was created for them.
+- View counts are no longer shown on cards or video pages (Card/VideoPage/Home/topics/i18n). Kept: views in the data, JSON-LD interactionStatistic, all sorts by views.
+- CPU temperature indicator removed (meters.pyw, watcher.py): Windows thermal-zone counters are flat firmware values, MSAcpi needs admin. The throttling guard (heatHot) is unchanged.
+- Library write lock: `.alsuhaiby-write.lock` at the library root (untracked via .git/info/exclude), taken by gitSync for library commits; waits 60 s then sets the item aside (logged in lock-skipped.json) and continues. Pull --rebase before every push, one more pull+push if rejected. README line added about engagement/ (never opened by our scripts).

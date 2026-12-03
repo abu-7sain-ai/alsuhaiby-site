@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Player from './Player.astro';
 import Card from './Card.astro';
-import { t, videoUrl, formatDate, formatViews, SITE, PERSON, SOCIAL, videoSrc, garageLd, type Lang } from '../i18n';
+import { t, videoUrl, formatDate, SITE, PERSON, SOCIAL, videoSrc, garageLd, type Lang } from '../i18n';
 
 interface Props { entry: CollectionEntry<'videos'> }
 const { entry } = Astro.props;
@@ -52,7 +52,6 @@ const jsonLd = [
       <a href={d.platforms.tiktok} rel="noopener">TikTok</a>
       {d.platforms.instagram && <a href={d.platforms.instagram} rel="noopener">Instagram</a>}
       {d.platforms.youtube && <a href={d.platforms.youtube} rel="noopener">YouTube</a>}
-      <span>· {formatViews(d.views, lang)} {u.views}</span>
     </p>
     <div class="tags">{d.tags.map((x) => <a class="tag" href={`/topics/#${encodeURIComponent(x)}`}>{x}</a>)}</div>
 
@@ -72,7 +71,7 @@ const jsonLd = [
           {d.otherVideos.map((v) => (
             <div>
               <Player id={v.tiktokId} cover={v.cover} title={v.title} lang={lang} />
-              <p class="meta" style="text-align:center">{formatViews(v.views, lang)} {u.views} · {formatDate(v.published, lang)}</p>
+              <p class="meta" style="text-align:center">{formatDate(v.published, lang)}</p>
             </div>
           ))}
         </div>
@@ -82,7 +81,7 @@ const jsonLd = [
     {related.length > 0 && (
       <section>
         <h2 class="sechead">{u.related}</h2>
-        <div class="grid">{related.map((e) => <Card lang={lang} slug={e.data.slug} title={e.data.title} cover={e.data.cover} views={e.data.views} />)}</div>
+        <div class="grid">{related.map((e) => <Card lang={lang} slug={e.data.slug} title={e.data.title} cover={e.data.cover} />)}</div>
       </section>
     )}
 
