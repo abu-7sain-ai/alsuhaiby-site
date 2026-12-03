@@ -1,0 +1,39 @@
+diff --git a/data/status.json b/data/status.json
+index 9c2b5bc..fdec2ea 100644
+--- a/data/status.json
++++ b/data/status.json
+@@ -5,7 +5,7 @@
+     "at": "2026-11-06T11:39:27.037Z",
+     "ok": true
+   },
+-  "updatedAt": "2026-11-07T02:39:49.800Z",
++  "updatedAt": "2026-11-07T12:08:19.275Z",
+   "nextScheduledRun": "2026-11-08 02:00 Kuwait (GitHub Actions, daily)",
+   "pagesPublished": {
+     "total": 23,
+@@ -20,14 +20,14 @@
+     "last30Days": 8.539
+   },
+   "keyCreditLeftUsd": {
+-    "usd": 41.47,
++    "usd": 41.46,
+     "source": "key limit"
+   },
+   "siteHealth": {
+-    "at": "2026-11-07T02:39:49.799Z",
++    "at": "2026-11-07T12:08:19.275Z",
+     "url": "https://alsuhaiby.com/",
+     "httpStatus": 200,
+-    "ms": 190,
++    "ms": 496,
+     "up": true
+   },
+   "alerts": {},
+@@ -61,6 +61,6 @@
+   },
+   "queueWaiting": 0,
+   "publishPerDay": 7,
+-  "videosAnalyzed": 54,
++  "videosAnalyzed": 53,
+   "archiveLeft": 683
+ }

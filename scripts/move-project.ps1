@@ -5,7 +5,7 @@
 #   C:  Desktop\alsuhaiby-library            -> Desktop\alsuhaiby\alsuhaiby-library   (PRIVATE repo, own .git, side by side; stays on the SSD)
 #   C:->D:  Videos\ChatExport_2026-10-30     -> D:\alsuhaiby\telegram-export          (a real copy, every file checked by SHA-256)
 #   Videos\alsuhaiby-downloads               -> Recycle Bin (only if every video in it is already on R2)
-#   Downloads: 2 research files + 5889539663_pin (2).mp4 -> Desktop\alsuhaiby\archive
+#   Downloads: 2 research files + 5889539663_pin (2).mp4 -> Desktop\alsuhaiby\archive   (one-time move, already done; on 2026-12-03 tiktok_top.csv and the .mp4 were recycled, only the Gemini profile .md remains there)
 #   + the 5 Desktop shortcuts (target, arguments, working folder, icon), the Windows task «alsuhaiby-audit-daily»,
 #     and a copy of Claude Code's memory folder under the new path's name.
 #
