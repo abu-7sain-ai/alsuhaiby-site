@@ -1,2 +1,3 @@
 2026-12-03 retry: 7236825112916299010 deferred (TikTok IP blocked); 7700624596956957973 deferred (ffmpeg cover frame, no video stream); earlier: a command touched the protected engagement/ path and was denied (no read happened)
 2026-12-03 separation: no errors. 7700624596956957973 confirmed audio-only (no picture) so it stays deferred.
+2026-12-03: alsuhaiby-audit-daily re-enabled; no errors.
