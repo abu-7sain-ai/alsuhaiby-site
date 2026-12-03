@@ -31,7 +31,8 @@ import { machineGate, MachineStopError, setStage, startStage } from './lib/machi
 
 const A = args();
 const PART = String(A.part || '');
-if (!['numbers', 'comments'].includes(PART)) { console.error('usage: node scripts/meta.js --part=numbers | --part=comments'); process.exit(1); }
+if (PART === 'comments') { console.error('The comments pull was cancelled (2026-12-03); old files are in alsuhaiby-library/archive/comments-zernio-2026-11/. Use --part=numbers.'); process.exit(1); }
+if (PART !== 'numbers') { console.error('usage: node scripts/meta.js --part=numbers'); process.exit(1); }
 const NUM = PART === 'numbers';
 guard(NUM ? 'numbers' : 'comments');
 const DRY = !!A['dry-run'];
@@ -44,7 +45,7 @@ const HOURLY = Number(A.hourly ?? CFG.zernioCommentsPerHour ?? 1700) || 1700;
 const YT_GAP_MS = Number(process.env.META_YT_GAP_MS || 1e3), YT_JITTER_MS = Number(process.env.META_YT_JITTER_MS || 2e3);
 const MAX_FAILS = 5, PUSH_EVERY = NUM ? 50 : 10, NOTE_AFTER = 100;
 const TT_ACC = '6ad904df848485f37f93284a', IG_ACC = '6ad9041d5efe4d7453bc190c'; // Zernio account ids: @m_alsuhaiby, mohammad_alsuhaiby
-const META = path.join(LIB_DIR, 'meta.json'), CDIR = path.join(LIB_DIR, 'comments');
+const META = path.join(LIB_DIR, 'meta.json'), CDIR = path.join(LIB_DIR, 'archive', 'comments-zernio-2026-11');
 const PROGRESS = path.join(ROOT, 'data', `run-${PART}.json`), LOG = path.join(ROOT, 'data', `run-${PART}.log`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const k of ['log', 'warn', 'error']) {

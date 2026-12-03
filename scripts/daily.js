@@ -189,6 +189,8 @@ try {
   if (heldWaiting) log(`  ${heldWaiting} held merge(s) wait: their live page is not audited yet`);
   for (const r of result.newPublished) pub[r.id] = { slug: r.slug, at: new Date().toISOString(), line: 'cloud' };
   if (!DRY) writeJson(PUBLISHED, pub);
+  // standing file: why each skipped / deferred / excluded video is not an article (generated from the ledger, status untouched)
+  if (!DRY && HAVE_LIB) { try { (await import('./rejected.js')).writeRejected(); } catch (e) { errors.push(`rejected-videos: ${e.message}`); } }
 
   // 3. build check, push, IndexNow, live check
   const all = [...result.newPublished, ...result.published];
