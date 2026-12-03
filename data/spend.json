@@ -45518,6 +45518,86 @@
       "promptTokens": 24467,
       "completionTokens": 264,
       "costUsd": 0.01934025
+    },
+    {
+      "at": "2026-12-03T04:41:01.851Z",
+      "script": "audit",
+      "label": "7708461206004075796 audit",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 4344,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.166536
+    },
+    {
+      "at": "2026-12-03T04:41:11.634Z",
+      "script": "audit",
+      "label": "7708461206004075796 complete",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 584,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.051719999999999995
+    },
+    {
+      "at": "2026-12-03T04:41:21.540Z",
+      "script": "audit",
+      "label": "7708461206004075796 complete check",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 296,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.040943400000000005
+    },
+    {
+      "at": "2026-12-03T04:41:27.057Z",
+      "script": "audit",
+      "label": "7708461206004075796 map",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 53,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.023732
+    },
+    {
+      "at": "2026-12-03T04:41:42.350Z",
+      "script": "audit",
+      "label": "7708461206004075796 sweep",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1250,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.075808
+    },
+    {
+      "at": "2026-12-03T04:41:47.744Z",
+      "script": "audit",
+      "label": "7708461206004075796 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 10,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.036904
+    },
+    {
+      "at": "2026-12-03T04:42:16.961Z",
+      "script": "night",
+      "label": "7714406141735816468 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 344,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.347088
+    },
+    {
+      "at": "2026-12-03T04:42:32.576Z",
+      "script": "night",
+      "label": "7711807511627681044 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 408,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.34916800000000003
     }
   ]
 }
