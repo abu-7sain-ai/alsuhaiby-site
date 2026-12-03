@@ -45718,6 +45718,26 @@
       "completionTokens": 98,
       "costUsd": 0,
       "subscriptionUsdEquivalent": 0.345432
+    },
+    {
+      "at": "2026-12-03T04:51:14.432Z",
+      "script": "night",
+      "label": "7390435980932697351 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 338,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.365728
+    },
+    {
+      "at": "2026-12-03T04:51:20.209Z",
+      "script": "night",
+      "label": "7670981849702731028 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 94,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.343728
     }
   ]
 }
