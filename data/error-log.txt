@@ -5,3 +5,4 @@
 2026-12-03 clean-up: no errors; no admin dialog.
 2026-12-03 security scan: no errors; findings: 0 secrets; 3 high npm (dev-only).
 2026-12-03 stash archive + dependabot alerts: no errors.
+2026-12-05 noted engagement repo as data source; no code changes; no errors.
