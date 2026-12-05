@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-04T11:30:58.252Z",
-  "nextScheduledRun": "2026-12-05 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-05T04:17:58.456Z",
+  "nextScheduledRun": "2026-12-06 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 194,
+    "total": 201,
     "byLang": {
-      "ar": 194
+      "ar": 201
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 743,
+  "videosOnR2": 744,
   "openRouterSpendUsd": {
-    "total": 15.12,
-    "last30Days": 15.12
+    "total": 15.3,
+    "last30Days": 15.3
   },
   "keyCreditLeftUsd": {
-    "usd": 34.88,
+    "usd": 34.82,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-04T11:30:58.252Z",
+    "at": "2026-12-05T04:17:58.456Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 138,
+    "ms": 187,
     "up": true
   },
   "alerts": {},
@@ -47,50 +47,50 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-04",
-    "at": "2026-12-04T11:30:57.975Z",
+    "day": "2026-12-05",
+    "at": "2026-12-05T04:17:58.229Z",
     "published": [
       {
-        "title": "مكينة سيارتي تخرب بسرعة؟ 5 أشياء لازم تراقبها",
-        "url": "https://alsuhaiby.com/%D9%85%D9%83%D9%8A%D9%86%D8%A9-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%AE%D8%B1%D8%A8-%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9/"
+        "title": "ليش التواير لونها أسود؟ 3 أسباب خلت المصانع تختاره",
+        "url": "https://alsuhaiby.com/%D9%84%D9%8A%D8%B4-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D9%8A%D8%B1-%D9%84%D9%88%D9%86%D9%87%D8%A7-%D8%A3%D8%B3%D9%88%D8%AF/"
       },
       {
-        "title": "طفيت السيارة والمكينة ما طفت: سبب واحد لازم تعرفه",
-        "url": "https://alsuhaiby.com/%D8%B7%D9%81%D9%8A%D8%AA-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%83%D9%8A%D9%86%D8%A9-%D9%85%D8%A7-%D8%B7%D9%81%D8%AA/"
+        "title": "شنو لازم يكون في سيارتك دايماً؟ 6 أشياء ما تستغني عنها",
+        "url": "https://alsuhaiby.com/%D8%A3%D8%B4%D9%8A%D8%A7%D8%A1-%D9%84%D8%A7%D8%B2%D9%85-%D8%AA%D9%83%D9%88%D9%86-%D9%81%D9%8A-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%83/"
       },
       {
-        "title": "القير يبوش بين التبديلات: 4 أسباب وشلون تعرف السبب",
-        "url": "https://alsuhaiby.com/%D8%A7%D9%84%D9%82%D9%8A%D8%B1-%D9%8A%D8%A8%D9%88%D8%B4-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%AA%D8%A8%D8%AF%D9%8A%D9%84%D8%A7%D8%AA/"
+        "title": "ليتات سيارتي تضعف وتزيد مع دعسة البنزين: 4 أسباب",
+        "url": "https://alsuhaiby.com/%D9%84%D9%8A%D8%AA%D8%A7%D8%AA-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B6%D8%B9%D9%81-%D9%88%D8%AA%D8%B2%D9%8A%D8%AF-%D8%AF%D8%B9%D8%B3%D8%A9-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86/"
       },
       {
-        "title": "تاير سيارتي فيه حبة أو صعرورة: 4 أسباب للتحبيل",
-        "url": "https://alsuhaiby.com/%D8%AA%D8%A7%D9%8A%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D9%81%D9%8A%D9%87-%D8%AD%D8%A8%D8%A9-%D8%B5%D8%B9%D8%B1%D9%88%D8%B1%D8%A9/"
+        "title": "طقطقة أو انقطاع جنزير الصدر؟ 3 أمور لازم تعرفها",
+        "url": "https://alsuhaiby.com/%D8%B7%D9%82%D8%B7%D9%82%D8%A9-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D8%AC%D9%86%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B5%D8%AF%D8%B1-%D8%A3%D9%85%D9%88%D8%B1-%D8%AA%D8%B9%D8%B1%D9%81%D9%87%D8%A7/"
       },
       {
-        "title": "سيارتك تزلق بالمطر أو باللفات؟ 4 أنظمة بريك لازم تعرفها",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%83-%D8%AA%D8%B2%D9%84%D9%82-%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A8%D8%B1%D9%8A%D9%83-%D9%84%D8%A7%D8%B2%D9%85-%D8%AA%D8%B9%D8%B1%D9%81%D9%87%D8%A7/"
+        "title": "القير يحتر ويثقل بعد مشوار طويل: 6 أسباب وانت السبب",
+        "url": "https://alsuhaiby.com/%D8%A7%D9%84%D9%82%D9%8A%D8%B1-%D9%8A%D8%AD%D8%AA%D8%B1-%D9%88%D9%8A%D8%AB%D9%82%D9%84-%D8%A8%D8%B9%D8%AF-%D9%85%D8%B4%D9%88%D8%A7%D8%B1/"
       },
       {
-        "title": "البواجي تخرب عندي بسرعة: 3 أسباب تتلفها",
-        "url": "https://alsuhaiby.com/%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%AC%D9%8A-%D8%AA%D8%AE%D8%B1%D8%A8-%D8%B9%D9%86%D8%AF%D9%8A-%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9/"
+        "title": "سيارتي تاكل بنزين وتدخن وتهتز: 5 علامات إن منظم ضغط البنزين خربان",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%A7%D9%83%D9%84-%D8%A8%D9%86%D8%B2%D9%8A%D9%86-%D9%85%D9%86%D8%B8%D9%85-%D8%B6%D8%BA%D8%B7-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86/"
       },
       {
-        "title": "لمبة البطارية تولع والسيارة تطفي: 3 أسباب تخرب الدينمو",
-        "url": "https://alsuhaiby.com/%D9%84%D9%85%D8%A8%D8%A9-%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AA%D9%88%D9%84%D8%B9-%D8%AE%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%85%D9%88/"
+        "title": "سيارتي تفصل لما أدوس بنزين قوي؟ 4 نقاط عن التراكشن",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D9%81%D8%B5%D9%84-%D9%84%D9%85%D8%A7-%D8%A3%D8%AF%D9%88%D8%B3-%D8%A8%D9%86%D8%B2%D9%8A%D9%86/"
       }
     ],
     "merged": [],
-    "queueLeft": 44,
-    "queueNotAudited": 2,
-    "newQueued": 0,
+    "queueLeft": 38,
+    "queueNotAudited": 3,
+    "newQueued": 1,
     "archiveLeft": 0,
-    "costTodayUsd": 0.201,
+    "costTodayUsd": 0.179,
     "costGuard": null,
     "errors": []
   },
-  "queueWaiting": 44,
+  "queueWaiting": 38,
   "publishPerDay": 7,
-  "videosAnalyzed": 743,
+  "videosAnalyzed": 744,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-03T04:50:19.607Z",
