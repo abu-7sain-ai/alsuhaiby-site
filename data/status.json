@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-10T11:18:09.069Z",
-  "nextScheduledRun": "2026-12-11 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-11T12:04:01.063Z",
+  "nextScheduledRun": "2026-12-12 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 236,
     "byLang": {
@@ -14,20 +14,20 @@
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 747,
+  "videosOnR2": 748,
   "openRouterSpendUsd": {
-    "total": 15.954,
-    "last30Days": 7.199
+    "total": 16.206,
+    "last30Days": 6.77
   },
   "keyCreditLeftUsd": {
-    "usd": 34.16,
+    "usd": 33.92,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-10T11:18:09.069Z",
+    "at": "2026-12-11T12:04:01.063Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 230,
+    "ms": 198,
     "up": true
   },
   "alerts": {},
@@ -47,50 +47,21 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-10",
-    "at": "2026-12-10T11:18:08.799Z",
-    "published": [
-      {
-        "title": "سيارتي ترجف وأنا ماشي: 4 أسباب شيّك عليها بنفسك",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B1%D8%AC%D9%81-%D9%88%D8%A3%D9%86%D8%A7-%D9%85%D8%A7%D8%B4%D9%8A/"
-      },
-      {
-        "title": "سيارتي تنقط تحت: 3 علامات تقول لك إن التقطير مشكلة",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D9%86%D9%82%D8%B7-%D8%B9%D9%84%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%82%D8%B7%D9%8A%D8%B1-%D9%85%D8%B4%D9%83%D9%84%D8%A9/"
-      },
-      {
-        "title": "دواسة البريك تنزل لآخر شي ولمبة البريك تولع: سببين",
-        "url": "https://alsuhaiby.com/%D8%AF%D9%88%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D9%83-%D8%AA%D9%86%D8%B2%D9%84-%D9%84%D8%A2%D8%AE%D8%B1-%D8%B4%D9%8A/"
-      },
-      {
-        "title": "سيارتي تصرف بنزين بالزحمة: 4 أسباب",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B5%D8%B1%D9%81-%D8%A8%D9%86%D8%B2%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%B2%D8%AD%D9%85%D8%A9-%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8/"
-      },
-      {
-        "title": "حرارة سيارتي عالية وشلت الثرموستات: 3 أضرار على المكينة",
-        "url": "https://alsuhaiby.com/%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%B9%D8%A7%D9%84%D9%8A%D8%A9-%D9%88%D8%B4%D9%84%D8%AA-%D8%A7%D9%84%D8%AB%D8%B1%D9%85%D9%88%D8%B3%D8%AA%D8%A7%D8%AA/"
-      },
-      {
-        "title": "حرارة سيارتي ترتفع والمكيف حار بالصيف: 3 نصائح",
-        "url": "https://alsuhaiby.com/%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%A7%D9%84%D8%B5%D9%8A%D9%81/"
-      },
-      {
-        "title": "سيارتي يطيح عزمها بعد ما عبيت بنزين برا الديرة: سببين",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D9%8A%D8%B7%D9%8A%D8%AD-%D8%B9%D8%B2%D9%85%D9%87%D8%A7-%D8%A8%D9%86%D8%B2%D9%8A%D9%86-%D8%A8%D8%B1%D8%A7-%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A9/"
-      }
-    ],
+    "day": "2026-12-11",
+    "at": "2026-12-11T12:04:00.817Z",
+    "published": [],
     "merged": [],
-    "queueLeft": 6,
-    "queueNotAudited": 6,
+    "queueLeft": 7,
+    "queueNotAudited": 7,
     "newQueued": 1,
     "archiveLeft": 2,
-    "costTodayUsd": 0.222,
+    "costTodayUsd": 0.252,
     "costGuard": null,
     "errors": []
   },
-  "queueWaiting": 6,
+  "queueWaiting": 7,
   "publishPerDay": 7,
-  "videosAnalyzed": 749,
+  "videosAnalyzed": 750,
   "archiveLeft": 8,
   "lastNight": {
     "startedAt": "2026-12-03T04:50:19.607Z",

@@ -1,5 +1,5 @@
 {
-  "totalUsd": 15.954266,
+  "totalUsd": 16.205849,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -46204,6 +46204,69 @@
       "promptTokens": 7939,
       "completionTokens": 2819,
       "costUsd": 0.044068
+    },
+    {
+      "at": "2026-12-11T12:00:10.519Z",
+      "script": "daily",
+      "label": "7717750318884228358 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 5563,
+      "completionTokens": 2680,
+      "costUsd": 0.01422225
+    },
+    {
+      "at": "2026-12-11T12:00:18.892Z",
+      "script": "daily",
+      "label": "7717750318884228358 dedup",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 25090,
+      "completionTokens": 172,
+      "costUsd": 0.0194625
+    },
+    {
+      "at": "2026-12-11T12:01:05.098Z",
+      "script": "daily",
+      "label": "tk-7717750318884228358 write",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 1792,
+      "completionTokens": 4585,
+      "costUsd": 0.01853775
+    },
+    {
+      "at": "2026-12-11T12:02:06.119Z",
+      "script": "daily",
+      "label": "tk-7717750318884228358 write (resize 1)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 4384,
+      "completionTokens": 9318,
+      "costUsd": 0.0382305
+    },
+    {
+      "at": "2026-12-11T12:02:44.108Z",
+      "script": "daily",
+      "label": "tk-7717750318884228358 write (resize 2)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 7489,
+      "completionTokens": 5667,
+      "costUsd": 0.026868
+    },
+    {
+      "at": "2026-12-11T12:03:29.797Z",
+      "script": "daily",
+      "label": "tk-7717750318884228358 review pass1",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 7427,
+      "completionTokens": 7138,
+      "costUsd": 0.086234
+    },
+    {
+      "at": "2026-12-11T12:03:52.147Z",
+      "script": "daily",
+      "label": "tk-7717750318884228358 review pass2",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 6789,
+      "completionTokens": 3445,
+      "costUsd": 0.048028
     }
   ]
 }
