@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-12T12:21:10.045Z",
-  "nextScheduledRun": "2026-12-13 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-13T09:58:44.098Z",
+  "nextScheduledRun": "2026-12-14 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 236,
     "byLang": {
@@ -20,14 +20,14 @@
     "last30Days": 2.28
   },
   "keyCreditLeftUsd": {
-    "usd": 33.7,
+    "usd": 33.56,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-12T12:21:10.045Z",
+    "at": "2026-12-13T09:58:44.098Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 183,
+    "ms": 167,
     "up": true
   },
   "alerts": {},
@@ -47,15 +47,15 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-12",
-    "at": "2026-12-12T12:21:09.815Z",
+    "day": "2026-12-13",
+    "at": "2026-12-13T09:58:43.753Z",
     "published": [],
     "merged": [],
     "queueLeft": 8,
     "queueNotAudited": 8,
-    "newQueued": 1,
+    "newQueued": 0,
     "archiveLeft": 2,
-    "costTodayUsd": 0.234,
+    "costTodayUsd": 0,
     "costGuard": null,
     "errors": []
   },
