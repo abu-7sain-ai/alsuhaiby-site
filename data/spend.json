@@ -46936,6 +46936,16 @@
       "completionTokens": 738,
       "costUsd": 0,
       "subscriptionUsdEquivalent": 0.041679999999999995
+    },
+    {
+      "at": "2026-12-14T11:46:26.448Z",
+      "script": "audit",
+      "label": "7718856016863104276 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 384,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.038616
     }
   ]
 }
