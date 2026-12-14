@@ -46946,6 +46946,26 @@
       "completionTokens": 384,
       "costUsd": 0,
       "subscriptionUsdEquivalent": 0.038616
+    },
+    {
+      "at": "2026-12-14T11:46:39.511Z",
+      "script": "audit",
+      "label": "7715942553429773588 sweep",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 3160,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.1100322
+    },
+    {
+      "at": "2026-12-14T11:46:48.691Z",
+      "script": "audit",
+      "label": "7715942553429773588 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 423,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.040372
     }
   ]
 }
