@@ -189,6 +189,8 @@ async function handle(v) {
     // repeats a video another worker is writing right now: put it back; it is decided again once that page is queued
     const n = (deferred.get(v.id) || 0) + 1; deferred.set(v.id, n);
     console.log(`  repeats ${d.page.id}, still being written — put back (${n})`);
+    // wait until that article is finished, then decide again (2026-12-14: instant retries ran out in seconds and wrote the same article twice)
+    while (inflight.has(d.page.id)) { alive(); await sleep(3000); }
     if (n <= 3) { todo.push(v); return 'deferred'; }
     d.decision = 'new'; inflight.set(v.id, { id: v.id, topic: an.topic || '' });
   }

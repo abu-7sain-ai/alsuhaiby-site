@@ -14,7 +14,12 @@ platforms:
   tiktok: "https://www.tiktok.com/@m_alsuhaiby/video/7718860974974864660"
 tiktokId: "7718860974974864660"
 duration: 47
-otherVideos: []
+otherVideos:
+  - tiktokId: "7718856016863104276"
+    title: "سالفة إنك تمشي على تانكي الاحتياط لين آخر نقطة عشان توفر؟"
+    views: 2426
+    published: "2026-12-13"
+    cover: "/covers/7718856016863104276.webp"
 tags:
   - "طرمبة البنزين"
   - "فلتر البنزين"
