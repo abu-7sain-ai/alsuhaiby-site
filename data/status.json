@@ -5,7 +5,7 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-14T10:41:11.528Z",
+  "updatedAt": "2026-12-14T11:38:33.768Z",
   "nextScheduledRun": "2026-12-15 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 236,
@@ -16,18 +16,18 @@
   "videosProcessed": 50,
   "videosOnR2": 749,
   "openRouterSpendUsd": {
-    "total": 16.506,
-    "last30Days": 2.318
+    "total": 15.3,
+    "last30Days": 1.111
   },
   "keyCreditLeftUsd": {
-    "usd": 33.56,
+    "usd": 33.49,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-14T10:41:11.528Z",
+    "at": "2026-12-14T11:38:33.768Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 207,
+    "ms": 484,
     "up": true
   },
   "alerts": {},

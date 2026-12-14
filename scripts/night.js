@@ -31,8 +31,9 @@ import os from 'node:os';
 import { ROOT, LIB_DIR, args, cachePath, readJson, writeJson, setLedger, loadLedger, DONE, ClaudeLimitError, StopError, SkipError, runFlags, killChildren, killFor, withLock, lockStats } from './lib/common.js';
 import { writeArticle, reviewArticle, expandArticle, lengthOk, LIMITS } from './lib/article.js';
 import { checkPublishable, publishData } from './lib/publishable.js';
-import { download, analyze, decide, mergeInto, prepareHeldMerge, queuePage, remaining, queued, gitSync, RateLimitError } from './lib/pipeline.js';
+import { download, analyze, decide, mergeInto, prepareHeldMerge, stageQueuePage, queueAudited, remaining, queued, gitSync, RateLimitError } from './lib/pipeline.js';
 import { QUEUE } from './lib/page.js';
+import { auditArticle } from './audit.js';
 import { guard, alert } from './lib/status.js';
 import { machineGate, MachineStopError, setStage, startStage } from './lib/machine.js';
 guard('night');
@@ -220,7 +221,10 @@ async function handle(v) {
       setLedger(v.id, { status: 'held-length', words: final.words, reason: `final ${final.words} words, outside ${LIMITS.join('–')} after every pass`, line: 'night', score: review.total });
       done.held.push(`${v.id} (${final.words} words)`); console.log(`  held: ${final.words} words, outside ${LIMITS.join('–')}`); result = 'held-length';
     } else {
-      const slug = queuePage(v, final);
+      // auditing is the last step of writing: the page is audited aside and only then moved into the queue
+      const staged = stageQueuePage(v, final);
+      at('auditing');
+      const slug = await queueAudited(staged, (item) => auditArticle(item, at));
       setLedger(v.id, { status: 'queued', page: slug, reason: d.reason, line: 'night', words: final.words, score: review.total });
       done.queued.push(`${slug} (${final.words} words, ${review.total}/60)`); console.log(`  queued: ${slug} (${final.words} words)`); result = 'queued';
     }

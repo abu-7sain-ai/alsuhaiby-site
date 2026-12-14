@@ -164,15 +164,19 @@ function preAuditText(item) {
   } catch { return null; }
 }
 
+export const wasAudited = (prev) => !!prev && (!!prev.redo || prev.status === 'changed' || prev.status === 'clean');
+
 // ---- one article -----------------------------------------------------------------------------------------------------------
 async function auditOne(item, step) {
   const txt = fs.readFileSync(item.file, 'utf8');
   if (/^manualEdit:/m.test(txt.slice(0, txt.indexOf('\n---\n', 3)))) return { status: 'skipped', reason: 'edited by hand (manualEdit) — never overwritten' };
   const src = sources(item, txt);
   if (!src.mainOk) return { status: 'skipped', reason: 'no saved analysis/transcript for the main video — cannot be checked' };
-  const redo = !!auditLedger()[item.id]; // already audited under an older rule → start again from the pre-audit text
-  const orig = redo ? preAuditText(item) : null;
-  if (redo && !orig) return { status: 'skipped', reason: 're-audit: the pre-audit text was not found in git' };
+  // «again» only when it really was audited before. A failed or skipped earlier try (deferred / skipped) left the page untouched, so it is a first audit.
+  const prev = auditLedger()[item.id];
+  const orig = prev ? preAuditText(item) : null;
+  if (!orig && wasAudited(prev)) return { status: 'skipped', reason: 're-audit: the pre-audit text was not found in git' };
+  const redo = !!orig;
   const { head } = parsePage(txt);
   const { a } = parsePage(orig || txt);
   const wordsBefore = words(a);
@@ -275,6 +279,20 @@ async function auditOne(item, step) {
 
 // ---- the run ---------------------------------------------------------------------------------------------------------------
 const auditLedger = () => readJson(AUDIT, {});
+// used by night.js: audit a freshly written page (still outside the queue) and record it; throws unless it passed
+export async function auditArticle(item, step = () => {}) {
+  const res = await auditOne(item, step);
+  setAudit(item.id, { status: res.status, mode: MODE, slug: item.slug, where: item.where, views: item.views, wordsBefore: res.wordsBefore, wordsAfter: res.wordsAfter, changes: res.log?.length || 0, reason: res.reason });
+  if (res.status !== 'changed' && res.status !== 'clean') throw new Error(`audit ${res.status}: ${res.reason || ''}`);
+  if (res.status === 'changed') addEscalations(item, res.log);
+  return res;
+}
+function addEscalations(item, log) {
+  const esc = log.filter((x) => x.risk === 'harm' || x.risk === 'reputation');
+  if (!esc.length) return 0;
+  withLock('audit-esc', () => { const all = readJson(ESC, []); for (const x of esc) all.push({ id: item.id, slug: item.slug, title: item.title, where: item.where, url: item.where === 'live' ? `https://alsuhaiby.com/${item.slug}/` : null, risk: x.risk, rule: x.rule, action: x.action, original: x.original, now: x.now, reason: x.reason, at: new Date().toISOString() }); writeJson(ESC, all); });
+  return esc.length;
+}
 const setAudit = (id, entry) => withLock('audit', () => { const l = auditLedger(); l[id] = { ...entry, at: new Date().toISOString() }; writeJson(AUDIT, l); });
 export function scopeList(scope = 'all') {
   const all = articleList(); // highest views first
@@ -296,12 +314,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT, 'scr
   const save = (extra = {}) => withLock('run-state', () => writeJson(PROGRESS, { startedAt: new Date(startedAt).toISOString(), updatedAt: new Date().toISOString(), concurrency: CONC, audited: done.changed.length + done.clean.length, changed: done.changed.length, clean: done.clean.length, skipped: done.skipped.length, failed: done.failed.length, escalationsAdded, left: auditLeft(SCOPE).length, scope: SCOPE, running: true, stopped: null, ...extra, details: done }));
   const stop = (kind, reason) => { if (stopKind) return; stopKind = kind; stopReason = reason; runFlags.stopping = true; console.warn(`  ⛔ stopping: ${reason}`); killChildren(); };
   const timer = Number.isFinite(hardStop) ? setTimeout(() => stop('time', `time limit reached (${kt(hardStop)} Kuwait)`), Math.max(0, hardStop - Date.now())) : null;
-  const addEscalations = (item, log) => {
-    const esc = log.filter((x) => x.risk === 'harm' || x.risk === 'reputation');
-    if (!esc.length) return;
-    escalationsAdded += esc.length;
-    withLock('audit-esc', () => { const all = readJson(ESC, []); for (const x of esc) all.push({ id: item.id, slug: item.slug, title: item.title, where: item.where, url: item.where === 'live' ? `https://alsuhaiby.com/${item.slug}/` : null, risk: x.risk, rule: x.rule, action: x.action, original: x.original, now: x.now, reason: x.reason, at: new Date().toISOString() }); writeJson(ESC, all); });
-  };
+  const noteEscalations = (item, log) => { escalationsAdded += addEscalations(item, log); };
   async function worker(w) {
     while (!stopKind) {
       if (Date.now() >= lastStart) return;
@@ -317,7 +330,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT, 'scr
         const res = await Promise.race([job, new Promise((_, rej) => { capTimer = setTimeout(() => { runFlags.aborted.add(item.id); killFor(item.id); rej(new SkipError('over 15 minutes (something stalled)', cur)); }, CAP_MS); })]).finally(() => clearTimeout(capTimer));
         if (runFlags.stopping) throw new StopError('stopped');
         setAudit(item.id, { status: res.status, mode: MODE, slug: item.slug, where: item.where, views: item.views, wordsBefore: res.wordsBefore, wordsAfter: res.wordsAfter, changes: res.log?.length || 0, reason: res.reason });
-        if (res.status === 'changed') addEscalations(item, res.log);
+        if (res.status === 'changed') noteEscalations(item, res.log);
         done[res.status].push({ id: item.id, slug: item.slug, changes: res.log?.length || 0, words: `${res.wordsBefore}→${res.wordsAfter}` });
         // commit + push both repos after every article (never half-edited: the page was written whole before this)
         gitSync(LIB_DIR, ['.'], `audit: ${item.id} ${res.status}`);

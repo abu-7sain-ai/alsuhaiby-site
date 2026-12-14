@@ -4,7 +4,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { ROOT, LIB_DIR, DOWNLOAD_DIR, MODEL, readJson, writeJson, writeFileAtomic, withLock, cachePath, chat, loadLedger, DONE, videoIndex } from './common.js';
-import { images, uploadVideo, pageMarkdown, addOtherVideo, pageIndex, slugify, clean, duration, QUEUE, PAGES_AR } from './page.js';
+import { images, uploadVideo, pageMarkdown, addOtherVideo, pageIndex, slugify, fmValue, clean, duration, QUEUE, PAGES_AR } from './page.js';
 import { assertPublishable, publishData, auditData, isAudited, PublishBlockedError } from './publishable.js';
 
 export const ANALYZE_PROMPT = `You are watching a short car-repair video by Mohammad Al-Suhaiby (محمد الصهيبي), a Kuwaiti mechanic. Watch it fully, with sound and picture.
@@ -127,7 +127,7 @@ export function uniqueSlug(s) {
   while (taken.has(slug)) slug = `${slugify(s)}-${n++}`;
   return slug;
 }
-export function queuePage(v, final, { topic } = {}) {
+export function stageQueuePage(v, final, { topic } = {}) {
   assertPublishable(v.id, publishData(), { needFile: false }); // owner's rule: no page for a video with incomplete data (it uploads the file itself)
   // whole or nothing: the page is built in queue/.tmp-<id>/ and renamed to queue/<id>/ only when every file is there
   const dir = path.join(QUEUE, v.id), tmp = path.join(QUEUE, `.tmp-${v.id}`);
@@ -135,14 +135,31 @@ export function queuePage(v, final, { topic } = {}) {
   fs.mkdirSync(tmp, { recursive: true });
   const img = images(v, tmp);
   uploadVideo(v);
-  return withLock('queue', () => { // slug choice + rename in one step, so two workers can never take the same slug
-    const slug = uniqueSlug(final.slug || final.title);
-    writeFileAtomic(path.join(tmp, 'page.md'), pageMarkdown({ topic: topic || `tk-${v.id}`, main: v, w: final, img, dur: duration(v.path), slug, updated: new Date().toISOString().slice(0, 10) }));
-    writeJson(path.join(tmp, 'meta.json'), { id: v.id, slug, title: clean(final.title), views: v.views, queuedAt: new Date().toISOString() });
-    fs.rmSync(dir, { recursive: true, force: true });
-    fs.renameSync(tmp, dir);
-    return slug;
-  });
+  const file = path.join(tmp, 'page.md'), first = uniqueSlug(final.slug || final.title);
+  writeFileAtomic(file, pageMarkdown({ topic: topic || `tk-${v.id}`, main: v, w: final, img, dur: duration(v.path), slug: first, updated: new Date().toISOString().slice(0, 10) }));
+  return {
+    item: { id: String(v.id), file, where: 'queue', views: v.views, slug: first, title: clean(final.title) },
+    commit: () => withLock('queue', () => { // slug choice + rename in one step, so two workers can never take the same slug
+      const slug = uniqueSlug(final.slug || final.title);
+      let text = fs.readFileSync(file, 'utf8');
+      if (slug !== first) text = text.split(first).join(slug);
+      writeFileAtomic(file, text);
+      writeJson(path.join(tmp, 'meta.json'), { id: v.id, slug, title: fmValue(text, 'title') || clean(final.title), views: v.views, queuedAt: new Date().toISOString() });
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.renameSync(tmp, dir);
+      return slug;
+    }),
+  };
+}
+
+// the cloud daily job (daily.js) still queues without an audit: the local safety net (audit-daily.js) audits those, and nothing unaudited is published
+export const queuePage = (v, final, opts) => stageQueuePage(v, final, opts).commit();
+
+/** An article enters the queue only AFTER its audit is recorded as changed|clean (owner, 2026-12-14). `audit(item)` does the audit. */
+export async function queueAudited(staged, audit, readAudit = auditData) {
+  await audit(staged.item);
+  if (!isAudited(staged.item.id, readAudit())) throw new Error(`not queued: the audit did not pass for ${staged.item.id}`);
+  return staged.commit();
 }
 
 /** Moves a queued page live: page.md → content/videos/ar/<slug>.md, its images → public/covers and public/og. */
@@ -186,10 +203,38 @@ const UNION = {
   'ledger.json': (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) if (!o[k] || (v.at || '') >= (o[k].at || '')) o[k] = v; return o; },
   'library.json': (a, b) => { const m = new Map((a.videos || []).map((v) => [v.id, v])); for (const v of b.videos || []) m.set(v.id, { ...m.get(v.id), ...v }); return { ...a, ...b, videos: [...m.values()] }; },
 };
-export function gitSync(cwd, paths, message, opts = {}) { return withLock(`git-${path.basename(cwd)}`, () => gitSyncNow(cwd, paths, message, opts)); }
+// the spend lock is held too: a shared log must not be rewritten by another process while it is set aside around the pull
+export function gitSync(cwd, paths, message, opts = {}) { return withLock(`git-${path.basename(cwd)}`, () => withLock('spend', () => gitSyncNow(cwd, paths, message, opts))); }
+const unmerged = (cwd) => git(cwd, '-c', 'core.quotepath=off', 'diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean);
+/** pull --rebase that never leaves a conflict on disk (2026-12-14: an autostash conflict in data/spend.json sat for 8 days and broke every later run). */
+export function pullClean(cwd, mine = {}) {
+  const left = unmerged(cwd);
+  if (left.length) throw new Error(`git conflict already on disk in ${path.basename(cwd)}: ${left.join(', ')}`);
+  // shared logs with local changes are NOT stashed: their content is in `mine` and is merged back after the pull
+  const dirty = Object.keys(mine).filter((f) => git(cwd, 'status', '--porcelain', '--untracked-files=no', '--', f));
+  if (dirty.length) git(cwd, 'checkout', '-q', 'HEAD', '--', ...dirty);
+  try { git(cwd, 'pull', '-q', '--rebase', '--autostash', '-X', 'theirs'); }
+  catch (e) { try { git(cwd, 'rebase', '--abort'); } catch {} for (const f of dirty) writeJson(path.join(cwd, f), mine[f]); throw e; }
+  // any other local file that clashed when the stash came back: keep the local copy (git also keeps the stash entry)
+  for (const f of unmerged(cwd)) { git(cwd, 'checkout', '--theirs', '--', f); git(cwd, 'reset', '-q', '--', f); console.warn(`  ! ${f}: clashed with the remote after the pull — local copy kept (original in git stash)`); }
+  return dirty;
+}
+const sharedLogs = (cwd) => Object.fromEntries(Object.keys(UNION).filter((f) => fs.existsSync(path.join(cwd, f))).map((f) => [f, readJson(path.join(cwd, f))]));
+function mergeLogs(cwd, mine) {
+  const fixed = [];
+  for (const [f, fn] of Object.entries(UNION)) {
+    if (!mine[f]) continue;
+    const p = path.join(cwd, f);
+    const now = readJson(p, {});
+    const merged = fn(now, mine[f]);
+    if (JSON.stringify(merged) !== JSON.stringify(now)) { writeJson(p, merged); fixed.push(f); }
+  }
+  return fixed;
+}
+/** Pull only (nothing of mine is committed); throws on any failure. */
+export function gitPull(cwd) { return withLock(`git-${path.basename(cwd)}`, () => withLock('spend', () => { const mine = sharedLogs(cwd); pullClean(cwd, mine); mergeLogs(cwd, mine); })); }
 function gitSyncNow(cwd, paths, message, { push = true } = {}) {
-  const mine = {};
-  for (const f of Object.keys(UNION)) if (fs.existsSync(path.join(cwd, f))) mine[f] = readJson(path.join(cwd, f));
+  const mine = sharedLogs(cwd);
   const real = paths.filter((x) => fs.existsSync(path.join(cwd, x)) || git(cwd, 'ls-files', '--', x)); // a path that never existed would stop git add
   if (real.length) git(cwd, 'add', '-A', '--', ...real);
   const staged = !!git(cwd, 'diff', '--cached', '--name-only');
@@ -199,15 +244,8 @@ function gitSyncNow(cwd, paths, message, { push = true } = {}) {
   if (!staged) { let ahead = 0; try { ahead = Number(git(cwd, 'rev-list', '--count', '@{u}..HEAD')); } catch {} if (!ahead) return false; }
   for (let i = 1; i <= 2; i++) { // pull --rebase right before every push; if the push is rejected, one more fresh pull + push, then give up (stays committed, goes out with the next push)
     try {
-      git(cwd, 'pull', '-q', '--rebase', '--autostash', '-X', 'theirs');
-      const fixed = [];
-      for (const [f, fn] of Object.entries(UNION)) {
-        if (!mine[f]) continue;
-        const p = path.join(cwd, f);
-        const now = readJson(p, {});
-        const merged = fn(now, mine[f]);
-        if (JSON.stringify(merged) !== JSON.stringify(now)) { writeJson(p, merged); fixed.push(f); }
-      }
+      pullClean(cwd, mine);
+      const fixed = mergeLogs(cwd, mine);
       if (fixed.length) { git(cwd, 'add', '--', ...fixed); git(cwd, 'commit', '-q', '-m', 'merge shared logs'); }
       git(cwd, 'push', '-q');
       return true;

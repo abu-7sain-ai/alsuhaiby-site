@@ -1,0 +1,47 @@
+# One Telegram message a day, only when videos wait to be written or queued articles wait for an audit (both need his PC).
+# Nothing waiting = no message. Separate from daily.yml on purpose: the publisher is not touched.
+name: waiting reminder
+
+on:
+  schedule:
+    - cron: '7 13 * * *'   # 16:07 Kuwait, after the PC's 14:47 audit
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Count only, send nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  waiting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Private library (read)
+        uses: actions/checkout@v4
+        with:
+          repository: abu-7sain-ai/alsuhaiby-library
+          ssh-key: ${{ secrets.LIBRARY_DEPLOY_KEY }}
+          path: library
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Count and tell
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LIB_DIR: ${{ github.workspace }}/library
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry"; fi
+          node scripts/waiting.js $ARGS
