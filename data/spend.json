@@ -46008,355 +46008,64 @@
       "costUsd": 0.05025
     },
     {
-      "at": "2026-12-06T03:53:37.896Z",
-      "script": "daily",
-      "label": "7715942553429773588 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4007,
-      "completionTokens": 1585,
-      "costUsd": 0.008949
+      "at": "2026-12-05T21:47:57.636Z",
+      "script": "audit",
+      "label": "7715138608700722453 audit",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 5259,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.17860399999999998
     },
     {
-      "at": "2026-12-06T03:53:45.922Z",
-      "script": "daily",
-      "label": "7715942553429773588 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24650,
-      "completionTokens": 793,
-      "costUsd": 0.02146125
+      "at": "2026-12-05T21:48:04.357Z",
+      "script": "audit",
+      "label": "7715138608700722453 complete",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 406,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.045871999999999996
     },
     {
-      "at": "2026-12-07T04:12:36.710Z",
-      "script": "daily",
-      "label": "7716266801708977429 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4383,
-      "completionTokens": 1357,
-      "costUsd": 0.008376
+      "at": "2026-12-05T21:48:10.813Z",
+      "script": "audit",
+      "label": "7715138608700722453 complete check",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 337,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.0395474
     },
     {
-      "at": "2026-12-07T04:12:42.818Z",
-      "script": "daily",
-      "label": "7716266801708977429 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24654,
-      "completionTokens": 793,
-      "costUsd": 0.02146425
+      "at": "2026-12-05T21:48:15.548Z",
+      "script": "audit",
+      "label": "7715138608700722453 map",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 224,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.022576
     },
     {
-      "at": "2026-12-08T08:09:25.109Z",
-      "script": "daily",
-      "label": "7716637305179491636 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4654,
-      "completionTokens": 1553,
-      "costUsd": 0.00931425
+      "at": "2026-12-05T21:48:34.251Z",
+      "script": "audit",
+      "label": "7715138608700722453 sweep",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1821,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.08271600000000001
     },
     {
-      "at": "2026-12-08T08:09:32.222Z",
-      "script": "daily",
-      "label": "7716637305179491636 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24651,
-      "completionTokens": 743,
-      "costUsd": 0.0212745
-    },
-    {
-      "at": "2026-12-08T08:10:17.446Z",
-      "script": "daily",
-      "label": "tk-7716637305179491636 write",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 1753,
-      "completionTokens": 4032,
-      "costUsd": 0.01643475
-    },
-    {
-      "at": "2026-12-08T08:10:59.255Z",
-      "script": "daily",
-      "label": "tk-7716637305179491636 write (resize 1)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4520,
-      "completionTokens": 4992,
-      "costUsd": 0.02211
-    },
-    {
-      "at": "2026-12-08T08:11:28.723Z",
-      "script": "daily",
-      "label": "tk-7716637305179491636 review pass1",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7598,
-      "completionTokens": 4583,
-      "costUsd": 0.061026
-    },
-    {
-      "at": "2026-12-08T08:11:46.827Z",
-      "script": "daily",
-      "label": "tk-7716637305179491636 review pass2",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 6928,
-      "completionTokens": 2551,
-      "costUsd": 0.039366
-    },
-    {
-      "at": "2026-12-09T07:38:59.700Z",
-      "script": "daily",
-      "label": "7716993772541873429 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 3468,
-      "completionTokens": 2070,
-      "costUsd": 0.0103635
-    },
-    {
-      "at": "2026-12-09T07:39:05.225Z",
-      "script": "daily",
-      "label": "7716993772541873429 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24677,
-      "completionTokens": 467,
-      "costUsd": 0.020259
-    },
-    {
-      "at": "2026-12-09T07:40:27.140Z",
-      "script": "daily",
-      "label": "tk-7716993772541873429 write",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 1657,
-      "completionTokens": 8701,
-      "costUsd": 0.0338715
-    },
-    {
-      "at": "2026-12-09T07:41:50.009Z",
-      "script": "daily",
-      "label": "tk-7716993772541873429 write (resize 1)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4412,
-      "completionTokens": 11390,
-      "costUsd": 0.0460215
-    },
-    {
-      "at": "2026-12-09T07:42:17.898Z",
-      "script": "daily",
-      "label": "tk-7716993772541873429 review pass1",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7883,
-      "completionTokens": 4163,
-      "costUsd": 0.057396
-    },
-    {
-      "at": "2026-12-09T07:42:31.781Z",
-      "script": "daily",
-      "label": "tk-7716993772541873429 review pass2",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7201,
-      "completionTokens": 2050,
-      "costUsd": 0.034902
-    },
-    {
-      "at": "2026-12-10T11:15:05.791Z",
-      "script": "daily",
-      "label": "7717368468881820949 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 5831,
-      "completionTokens": 2078,
-      "costUsd": 0.01216575
-    },
-    {
-      "at": "2026-12-10T11:15:10.890Z",
-      "script": "daily",
-      "label": "7717368468881820949 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24964,
-      "completionTokens": 477,
-      "costUsd": 0.02051175
-    },
-    {
-      "at": "2026-12-10T11:16:31.237Z",
-      "script": "daily",
-      "label": "tk-7717368468881820949 write",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 1945,
-      "completionTokens": 11815,
-      "costUsd": 0.045765
-    },
-    {
-      "at": "2026-12-10T11:17:03.127Z",
-      "script": "daily",
-      "label": "tk-7717368468881820949 write (resize 1)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 5337,
-      "completionTokens": 4539,
-      "costUsd": 0.021024
-    },
-    {
-      "at": "2026-12-10T11:17:42.582Z",
-      "script": "daily",
-      "label": "tk-7717368468881820949 review pass1",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 8598,
-      "completionTokens": 6132,
-      "costUsd": 0.078516
-    },
-    {
-      "at": "2026-12-10T11:18:00.603Z",
-      "script": "daily",
-      "label": "tk-7717368468881820949 review pass2",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7939,
-      "completionTokens": 2819,
-      "costUsd": 0.044068
-    },
-    {
-      "at": "2026-12-11T12:00:10.519Z",
-      "script": "daily",
-      "label": "7717750318884228358 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 5563,
-      "completionTokens": 2680,
-      "costUsd": 0.01422225
-    },
-    {
-      "at": "2026-12-11T12:00:18.892Z",
-      "script": "daily",
-      "label": "7717750318884228358 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 25090,
-      "completionTokens": 172,
-      "costUsd": 0.0194625
-    },
-    {
-      "at": "2026-12-11T12:01:05.098Z",
-      "script": "daily",
-      "label": "tk-7717750318884228358 write",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 1792,
-      "completionTokens": 4585,
-      "costUsd": 0.01853775
-    },
-    {
-      "at": "2026-12-11T12:02:06.119Z",
-      "script": "daily",
-      "label": "tk-7717750318884228358 write (resize 1)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4384,
-      "completionTokens": 9318,
-      "costUsd": 0.0382305
-    },
-    {
-      "at": "2026-12-11T12:02:44.108Z",
-      "script": "daily",
-      "label": "tk-7717750318884228358 write (resize 2)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 7489,
-      "completionTokens": 5667,
-      "costUsd": 0.026868
-    },
-    {
-      "at": "2026-12-11T12:03:29.797Z",
-      "script": "daily",
-      "label": "tk-7717750318884228358 review pass1",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7427,
-      "completionTokens": 7138,
-      "costUsd": 0.086234
-    },
-    {
-      "at": "2026-12-11T12:03:52.147Z",
-      "script": "daily",
-      "label": "tk-7717750318884228358 review pass2",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 6789,
-      "completionTokens": 3445,
-      "costUsd": 0.048028
-    },
-    {
-      "at": "2026-12-12T12:18:13.397Z",
-      "script": "daily",
-      "label": "7718116377516608788 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 3563,
-      "completionTokens": 1261,
-      "costUsd": 0.007401
-    },
-    {
-      "at": "2026-12-12T12:18:17.800Z",
-      "script": "daily",
-      "label": "7718116377516608788 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 24920,
-      "completionTokens": 276,
-      "costUsd": 0.019725
-    },
-    {
-      "at": "2026-12-12T12:18:50.443Z",
-      "script": "daily",
-      "label": "tk-7718116377516608788 write",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 1609,
-      "completionTokens": 4298,
-      "costUsd": 0.01732425
-    },
-    {
-      "at": "2026-12-12T12:19:50.156Z",
-      "script": "daily",
-      "label": "tk-7718116377516608788 write (resize 1)",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4538,
-      "completionTokens": 11505,
-      "costUsd": 0.04654725
-    },
-    {
-      "at": "2026-12-12T12:20:41.921Z",
-      "script": "daily",
-      "label": "tk-7718116377516608788 review pass1",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 7489,
-      "completionTokens": 8407,
-      "costUsd": 0.099048
-    },
-    {
-      "at": "2026-12-12T12:21:01.801Z",
-      "script": "daily",
-      "label": "tk-7718116377516608788 review pass2",
-      "model": "anthropic/claude-sonnet-5.5",
-      "promptTokens": 5966,
-      "completionTokens": 3155,
-      "costUsd": 0.043482
-    },
-    {
-      "at": "2026-12-14T10:40:39.570Z",
-      "script": "daily",
-      "label": "7718860974974864660 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4564,
-      "completionTokens": 1956,
-      "costUsd": 0.010758
-    },
-    {
-      "at": "2026-12-14T10:40:46.729Z",
-      "script": "daily",
-      "label": "7718860974974864660 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 25273,
-      "completionTokens": 793,
-      "costUsd": 0.0219285
-    },
-    {
-      "at": "2026-12-14T10:41:04.250Z",
-      "script": "daily",
-      "label": "7718856016863104276 analyze",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 4564,
-      "completionTokens": 2347,
-      "costUsd": 0.01222425
-    },
-    {
-      "at": "2026-12-14T10:41:11.249Z",
-      "script": "daily",
-      "label": "7718856016863104276 dedup",
-      "model": "google/gemini-3.8-flash",
-      "promptTokens": 25288,
-      "completionTokens": 793,
-      "costUsd": 0.02193975
+      "at": "2026-12-05T21:48:44.838Z",
+      "script": "audit",
+      "label": "7715138608700722453 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1210,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.05544
     }
   ]
 }

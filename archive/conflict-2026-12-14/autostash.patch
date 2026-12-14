@@ -1,0 +1,86 @@
+diff --git a/data/audit-daily.json b/data/audit-daily.json
+index 23c1dfd..1f8290a 100644
+--- a/data/audit-daily.json
++++ b/data/audit-daily.json
+@@ -1,6 +1,7 @@
+ {
+-  "lastAccrual": "2026-12-05",
+-  "owed": 0,
++  "lastAccrual": "2026-12-06",
++  "owed": 7,
+   "lastDoneDate": "2026-12-05",
+-  "done": true
++  "done": true,
++  "startedAt": "2026-12-05T21:47:01.515Z"
+ }
+diff --git a/data/spend.json b/data/spend.json
+index 976ab7a..0895fdc 100644
+--- a/data/spend.json
++++ b/data/spend.json
+@@ -45961,6 +45961,66 @@
+       "promptTokens": 6894,
+       "completionTokens": 2135,
+       "costUsd": 0.035138
++    },
++    {
++      "at": "2026-12-05T21:47:57.636Z",
++      "script": "audit",
++      "label": "7715138608700722453 audit",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 5259,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.17860399999999998
++    },
++    {
++      "at": "2026-12-05T21:48:04.357Z",
++      "script": "audit",
++      "label": "7715138608700722453 complete",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 406,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.045871999999999996
++    },
++    {
++      "at": "2026-12-05T21:48:10.813Z",
++      "script": "audit",
++      "label": "7715138608700722453 complete check",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 337,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.0395474
++    },
++    {
++      "at": "2026-12-05T21:48:15.548Z",
++      "script": "audit",
++      "label": "7715138608700722453 map",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 224,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.022576
++    },
++    {
++      "at": "2026-12-05T21:48:34.251Z",
++      "script": "audit",
++      "label": "7715138608700722453 sweep",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 1821,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.08271600000000001
++    },
++    {
++      "at": "2026-12-05T21:48:44.838Z",
++      "script": "audit",
++      "label": "7715138608700722453 coherence",
++      "model": "claude-cli (subscription)",
++      "promptTokens": 2,
++      "completionTokens": 1210,
++      "costUsd": 0,
++      "subscriptionUsdEquivalent": 0.05544
+     }
+   ]
+ }
