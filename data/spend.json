@@ -1,5 +1,5 @@
 {
-  "totalUsd": 15.33298,
+  "totalUsd": 15.594199,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -46984,6 +46984,69 @@
       "promptTokens": 25543,
       "completionTokens": 793,
       "costUsd": 0.022131
+    },
+    {
+      "at": "2026-12-15T22:05:36.602Z",
+      "script": "daily",
+      "label": "7719587904149851412 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 7011,
+      "completionTokens": 2246,
+      "costUsd": 0.01368075
+    },
+    {
+      "at": "2026-12-15T22:05:43.775Z",
+      "script": "daily",
+      "label": "7719587904149851412 dedup",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 25670,
+      "completionTokens": 653,
+      "costUsd": 0.02170125
+    },
+    {
+      "at": "2026-12-15T22:06:21.650Z",
+      "script": "daily",
+      "label": "tk-7719587904149851412 write",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 2113,
+      "completionTokens": 4203,
+      "costUsd": 0.017346
+    },
+    {
+      "at": "2026-12-15T22:06:59.832Z",
+      "script": "daily",
+      "label": "tk-7719587904149851412 write (resize 1)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 5272,
+      "completionTokens": 4551,
+      "costUsd": 0.02102025
+    },
+    {
+      "at": "2026-12-15T22:07:39.389Z",
+      "script": "daily",
+      "label": "tk-7719587904149851412 write (resize 2)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 8473,
+      "completionTokens": 5120,
+      "costUsd": 0.02555475
+    },
+    {
+      "at": "2026-12-15T22:08:34.682Z",
+      "script": "daily",
+      "label": "tk-7719587904149851412 review pass1",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 8732,
+      "completionTokens": 8812,
+      "costUsd": 0.105584
+    },
+    {
+      "at": "2026-12-15T22:08:59.465Z",
+      "script": "daily",
+      "label": "tk-7719587904149851412 review pass2",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 7951,
+      "completionTokens": 4043,
+      "costUsd": 0.056332
     }
   ]
 }
