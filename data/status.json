@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-16T10:11:08.407Z",
-  "nextScheduledRun": "2026-12-17 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-17T03:13:07.189Z",
+  "nextScheduledRun": "2026-12-18 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 247,
     "byLang": {
@@ -24,10 +24,10 @@
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-16T10:11:08.407Z",
+    "at": "2026-12-17T03:13:07.189Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 114,
+    "ms": 219,
     "up": true
   },
   "alerts": {},
@@ -47,27 +47,24 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-16",
-    "at": "2026-12-16T10:11:08.149Z",
-    "published": [
-      {
-        "title": "عزم السيارة يطيح وتقطع بالدوسة: 4 أسباب تخرب حساس الهواء",
-        "url": "https://alsuhaiby.com/%D8%B9%D8%B2%D9%85-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%8A%D8%B7%D9%8A%D8%AD-%D9%88%D8%AA%D9%82%D8%B7%D8%B9-%D8%A8%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%A9/"
-      }
-    ],
+    "day": "2026-12-17",
+    "at": "2026-12-17T03:13:06.923Z",
+    "published": [],
     "merged": [],
     "queueLeft": 0,
     "queueNotAudited": 0,
     "newQueued": 0,
-    "archiveLeft": 1,
-    "costTodayUsd": 0.261,
+    "archiveLeft": 2,
+    "costTodayUsd": 0,
     "costGuard": null,
-    "errors": []
+    "errors": [
+      "new video 7719968365304876308: download failed in the cloud — the night run will take it"
+    ]
   },
   "queueWaiting": 0,
   "publishPerDay": 7,
   "videosAnalyzed": 755,
-  "archiveLeft": 7,
+  "archiveLeft": 8,
   "lastNight": {
     "startedAt": "2026-12-14T11:38:44.199Z",
     "updatedAt": "2026-12-14T11:47:04.917Z",
