@@ -1,5 +1,5 @@
 {
-  "totalUsd": 15.673446,
+  "totalUsd": 15.685862,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -47144,6 +47144,135 @@
       "completionTokens": 254,
       "costUsd": 0,
       "subscriptionUsdEquivalent": 0.374712
+    },
+    {
+      "at": "2026-12-18T08:13:46.199Z",
+      "script": "night",
+      "label": "7720345242817350964 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 190,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.37152799999999997
+    },
+    {
+      "at": "2026-12-18T08:14:07.449Z",
+      "script": "night",
+      "label": "7719968365304876308 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 5745,
+      "completionTokens": 2162,
+      "costUsd": 0.01241625
+    },
+    {
+      "at": "2026-12-18T08:14:11.326Z",
+      "script": "night",
+      "label": "7719968365304876308 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 135,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.37322
+    },
+    {
+      "at": "2026-12-18T08:15:36.034Z",
+      "script": "night",
+      "label": "tk-7720345242817350964 write",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 12340,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.2842
+    },
+    {
+      "at": "2026-12-18T08:15:49.387Z",
+      "script": "night",
+      "label": "tk-7719968365304876308 write",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 10653,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.240025
+    },
+    {
+      "at": "2026-12-18T08:16:33.975Z",
+      "script": "night",
+      "label": "tk-7720345242817350964 write (resize 1)",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 7577,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.22119300000000003
+    },
+    {
+      "at": "2026-12-18T08:16:50.560Z",
+      "script": "night",
+      "label": "tk-7720345242817350964 review pass1",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1555,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.11538799999999999
+    },
+    {
+      "at": "2026-12-18T08:17:01.776Z",
+      "script": "night",
+      "label": "tk-7720345242817350964 review pass2",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1105,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.096788
+    },
+    {
+      "at": "2026-12-18T08:17:50.148Z",
+      "script": "audit",
+      "label": "7720345242817350964 audit",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 5400,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.201768
+    },
+    {
+      "at": "2026-12-18T08:17:53.332Z",
+      "script": "audit",
+      "label": "7720345242817350964 complete",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 131,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.056644
+    },
+    {
+      "at": "2026-12-18T08:17:56.386Z",
+      "script": "audit",
+      "label": "7720345242817350964 map",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 75,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.03606
+    },
+    {
+      "at": "2026-12-18T08:18:14.882Z",
+      "script": "audit",
+      "label": "7720345242817350964 sweep",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1944,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.10630400000000001
+    },
+    {
+      "at": "2026-12-18T08:18:19.258Z",
+      "script": "audit",
+      "label": "7720345242817350964 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 254,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.053632
     }
   ]
 }
