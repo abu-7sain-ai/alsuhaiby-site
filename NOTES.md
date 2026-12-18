@@ -157,3 +157,7 @@ UptimeRobot: monitor on https://alsuhaiby.com every 5 min with EMAIL alerts.
 - PC task `alsuhaiby-audit-daily` (same triggers, same schedule) now runs `audit-daily.vbs` → `scripts/pc-daily.js`: pull both repos → `night.js --concurrency 3 --retry-once` (download → write → audit → queue; `failed`+`cloud` ledger entries are taken, one retry, then «معلّقة») → `audit-daily.js` (safety net) → heartbeat. Any failure → one Telegram ⚠️; the wrapper sends its own if node cannot start.
 - Heartbeat: `alsuhaiby-library/pc-heartbeat.json` {date (Kuwait), at, written, audited, setAside, ok, reason}, pushed every run.
 - waiting.js (GitHub Action, 16:07 Kuwait) reads it: no heartbeat today → «جهازك ما اشتغل اليوم»; failed → «جهازك اشتغل وفشل: <reason>»; else the waiting counts. Nothing waiting = no message.
+
+## 2026-12-18 — security alerts and llms.txt
+- npm audit before: 8 (1 critical vite, 3 high wrangler/miniflare/ws, 4 moderate astro→svgo→css-select→css-what); after: 0. `npm audit fix` (no major upgrades) took vite 8.4.4, ws 8.23.1, miniflare 5.20261216, wrangler 4.176.0, astro 7.5.2. The css-what chain had only a downgrade-to-astro-5 «fix», so instead `overrides: { "css-what": "^8.1.0" }` in package.json (patched release; build and SVGs verified). All four are build/deploy tools (vite, wrangler/miniflare/ws, svgo), none ships to the live site.
+- `src/pages/llms.txt.ts`: /llms.txt is generated at every build from the published Arabic pages (title + the page's own summary, grouped by car system). No hand-written claims.
