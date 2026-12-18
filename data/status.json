@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-17T03:13:07.189Z",
-  "nextScheduledRun": "2026-12-18 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-18T02:12:50.530Z",
+  "nextScheduledRun": "2026-12-19 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 247,
     "byLang": {
@@ -16,18 +16,18 @@
   "videosProcessed": 50,
   "videosOnR2": 754,
   "openRouterSpendUsd": {
-    "total": 15.594,
-    "last30Days": 1.146
+    "total": 15.673,
+    "last30Days": 1.196
   },
   "keyCreditLeftUsd": {
-    "usd": 33.2,
+    "usd": 33.16,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-17T03:13:07.189Z",
+    "at": "2026-12-18T02:12:50.530Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 219,
+    "ms": 133,
     "up": true
   },
   "alerts": {},
@@ -47,24 +47,24 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-17",
-    "at": "2026-12-17T03:13:06.923Z",
+    "day": "2026-12-18",
+    "at": "2026-12-18T02:12:50.275Z",
     "published": [],
     "merged": [],
     "queueLeft": 0,
     "queueNotAudited": 0,
     "newQueued": 0,
-    "archiveLeft": 2,
-    "costTodayUsd": 0,
+    "archiveLeft": 3,
+    "costTodayUsd": 0.079,
     "costGuard": null,
     "errors": [
-      "new video 7719968365304876308: download failed in the cloud — the night run will take it"
+      "new video 7720345242817350964: Unexpected end of JSON input"
     ]
   },
   "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 755,
-  "archiveLeft": 8,
+  "videosAnalyzed": 756,
+  "archiveLeft": 9,
   "lastNight": {
     "startedAt": "2026-12-14T11:38:44.199Z",
     "updatedAt": "2026-12-14T11:47:04.917Z",
