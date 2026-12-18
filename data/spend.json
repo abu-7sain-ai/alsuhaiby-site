@@ -47134,6 +47134,16 @@
       "promptTokens": 1746,
       "completionTokens": 11993,
       "costUsd": 0.04628325
+    },
+    {
+      "at": "2026-12-18T08:13:26.088Z",
+      "script": "night",
+      "label": "7719216210180672788 dedup",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 254,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.374712
     }
   ]
 }
