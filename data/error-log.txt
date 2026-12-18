@@ -7,3 +7,4 @@
 2026-12-03 stash archive + dependabot alerts: no errors.
 2026-12-05 noted engagement repo as data source; no code changes; no errors.
 2026-12-14: audit task broken since 12-06 (autostash conflict in data/spend.json); fixed. Also fixed: deferred article marked skipped on retry; duplicate article from instant retries (merged).
+2026-12-18: 3 new videos stuck (cloud cannot download from TikTok; PC task only audited). Fixed: PC task now writes; cloud retries cut replies once; heartbeat added.

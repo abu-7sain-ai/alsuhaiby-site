@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-18T02:12:50.530Z",
-  "nextScheduledRun": "2026-12-19 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-14T11:49:09.173Z",
+  "nextScheduledRun": "2026-12-15 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 247,
+    "total": 236,
     "byLang": {
-      "ar": 247
+      "ar": 236
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 754,
+  "videosOnR2": 753,
   "openRouterSpendUsd": {
-    "total": 15.673,
-    "last30Days": 1.196
+    "total": 15.3,
+    "last30Days": 1.111
   },
   "keyCreditLeftUsd": {
-    "usd": 33.16,
+    "usd": 33.49,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-18T02:12:50.530Z",
+    "at": "2026-12-14T11:49:09.173Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 133,
+    "ms": 370,
     "up": true
   },
   "alerts": {},
@@ -47,143 +47,137 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-18",
-    "at": "2026-12-18T02:12:50.275Z",
+    "day": "2026-12-14",
+    "at": "2026-12-14T10:41:11.274Z",
     "published": [],
     "merged": [],
-    "queueLeft": 0,
-    "queueNotAudited": 0,
+    "queueLeft": 8,
+    "queueNotAudited": 8,
     "newQueued": 0,
-    "archiveLeft": 3,
-    "costTodayUsd": 0.079,
+    "archiveLeft": 4,
+    "costTodayUsd": 0.067,
     "costGuard": null,
     "errors": [
-      "new video 7720345242817350964: Unexpected end of JSON input"
+      "new video 7718860974974864660: Unexpected end of JSON input",
+      "new video 7718856016863104276: Unexpected end of JSON input"
     ]
   },
-  "queueWaiting": 0,
+  "queueWaiting": 10,
   "publishPerDay": 7,
-  "videosAnalyzed": 756,
-  "archiveLeft": 9,
+  "videosAnalyzed": 753,
+  "archiveLeft": 7,
   "lastNight": {
-    "startedAt": "2026-12-14T11:38:44.199Z",
-    "updatedAt": "2026-12-14T11:47:04.917Z",
+    "startedAt": "2026-12-18T08:13:10.348Z",
+    "updatedAt": "2026-12-18T08:21:10.287Z",
     "minutes": 8,
-    "concurrency": 4,
-    "processed": 4,
-    "written": 3,
+    "concurrency": 3,
+    "processed": 3,
+    "written": 2,
     "merged": 1,
     "skipped": 0,
     "held": 0,
     "failed": 0,
     "discarded": 0,
-    "perHour": 28.8,
-    "writtenPerHour": 21.6,
+    "perHour": 22.5,
+    "writtenPerHour": 15,
     "archiveLeft": 0,
-    "queueWaiting": 11,
-    "hardStop": "2026-12-14T12:38:44.199Z",
+    "queueWaiting": 2,
+    "hardStop": "2026-12-18T10:43:10.348Z",
     "running": false,
     "stopped": null,
     "locks": {
       "run-state": {
-        "taken": 6,
+        "taken": 5,
+        "waited": 1,
+        "waitMs": 1,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "spend": {
+        "taken": 31,
+        "waited": 18,
+        "waitMs": 18,
+        "maxWaitMs": 1,
+        "stale": 0
+      },
+      "queue": {
+        "taken": 3,
         "waited": 3,
         "waitMs": 3,
         "maxWaitMs": 1,
         "stale": 0
       },
-      "spend": {
-        "taken": 53,
-        "waited": 44,
-        "waitMs": 46,
-        "maxWaitMs": 2,
-        "stale": 0
-      },
-      "queue": {
-        "taken": 4,
-        "waited": 2,
-        "waitMs": 2,
-        "maxWaitMs": 1,
-        "stale": 0
-      },
       "ledger": {
-        "taken": 4,
-        "waited": 2,
-        "waitMs": 2,
+        "taken": 3,
+        "waited": 3,
+        "waitMs": 3,
         "maxWaitMs": 1,
         "stale": 0
       },
       "git-alsuhaiby-library": {
-        "taken": 5,
+        "taken": 4,
         "waited": 4,
         "waitMs": 4,
         "maxWaitMs": 1,
         "stale": 0
       },
       "git-alsuhaiby-site": {
-        "taken": 5,
+        "taken": 4,
         "waited": 2,
         "waitMs": 2,
         "maxWaitMs": 1,
         "stale": 0
       },
       "audit": {
-        "taken": 3,
-        "waited": 3,
-        "waitMs": 3,
+        "taken": 2,
+        "waited": 2,
+        "waitMs": 2,
         "maxWaitMs": 1,
         "stale": 0
       },
       "audit-esc": {
-        "taken": 3,
-        "waited": 3,
-        "waitMs": 3,
+        "taken": 2,
+        "waited": 1,
+        "waitMs": 1,
         "maxWaitMs": 1,
         "stale": 0
       }
     },
     "timings": [
       {
-        "id": "7716266801708977429",
-        "startedAt": "2026-12-14T11:39:02.892Z",
+        "id": "7719216210180672788",
+        "startedAt": "2026-12-18T08:13:15.059Z",
         "minutes": 0.4,
         "result": "merge-held"
       },
       {
-        "id": "7718860974974864660",
-        "startedAt": "2026-12-14T11:39:24.709Z",
-        "minutes": 7,
+        "id": "7720345242817350964",
+        "startedAt": "2026-12-18T08:13:36.560Z",
+        "minutes": 4.8,
         "result": "queued"
       },
       {
-        "id": "7718856016863104276",
-        "startedAt": "2026-12-14T11:39:54.753Z",
-        "minutes": 6.6,
-        "result": "queued"
-      },
-      {
-        "id": "7715942553429773588",
-        "startedAt": "2026-12-14T11:38:47.877Z",
-        "minutes": 8.1,
+        "id": "7719968365304876308",
+        "startedAt": "2026-12-18T08:13:42.287Z",
+        "minutes": 7.3,
         "result": "queued"
       }
     ],
     "stopReason": null,
-    "stoppedAt": "2026-12-14T11:47:04.915Z",
+    "stoppedAt": "2026-12-18T08:21:10.286Z",
     "details": {
       "queued": [
-        "لمبة-البنزين-ولعت-وتكمل-مشي (1253 words, 49/60)",
-        "احتياط-البنزين-يخربون-الطرمبة (1276 words, 49/60)",
-        "مكينتي-تاكل-زيت-ودخانها-أزرق (1263 words, 50/60)"
+        "سيارتي-واقفة-زيتها-يخرب (1295 words, 50/60)",
+        "مكيف-سيارتي-يطلع-صوت-الكمبريسر (1294 words, 50/60)"
       ],
       "merged": [
-        "7716266801708977429 → لمبة-البطارية-علامات-خراب-الدينمو (held: live page)"
+        "7719216210180672788 → سيارتي-تتأخر-بالتشغيل-وتمغط (held: live page)"
       ],
       "skipped": [],
       "held": [],
       "failed": [],
       "discarded": []
     },
-    "at": "2026-12-14T11:47:04.939Z"
+    "at": "2026-12-18T08:21:10.300Z"
   }
 }

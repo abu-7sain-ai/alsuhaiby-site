@@ -151,3 +151,9 @@ UptimeRobot: monitor on https://alsuhaiby.com every 5 min with EMAIL alerts.
 - Writing now ends with the audit (night.js → stageQueuePage → queueAudited): an article is not moved into the queue unaudited. daily.js (cloud, unchanged) still queues with `queuePage`; audit-daily is the safety net for those.
 - `.github/workflows/waiting.yml` + scripts/waiting.js: one Telegram a day (16:07 Kuwait) only when videos wait for writing or queued articles for audit.
 - Duplicate-article bug fixed (instant retries while the twin was still being written); 7718856016863104276 merged into «لمبة-البنزين-ولعت-وتكمل-مشي», its draft kept in archive/duplicate-2026-12-14/. Originals of the broken spend.json: archive/conflict-2026-12-14/.
+
+## 2026-12-18 — the cloud tries first, the PC finishes the same day
+- daily.js (cloud): a cut/invalid model reply (analyze, decide, write, review) is retried ONCE (`retryCut`); a TikTok download failure is NOT retried: ledger `failed` + line `cloud` = handed to the PC. Any other failure of a new video also hands it over. Publishing is untouched.
+- PC task `alsuhaiby-audit-daily` (same triggers, same schedule) now runs `audit-daily.vbs` → `scripts/pc-daily.js`: pull both repos → `night.js --concurrency 3 --retry-once` (download → write → audit → queue; `failed`+`cloud` ledger entries are taken, one retry, then «معلّقة») → `audit-daily.js` (safety net) → heartbeat. Any failure → one Telegram ⚠️; the wrapper sends its own if node cannot start.
+- Heartbeat: `alsuhaiby-library/pc-heartbeat.json` {date (Kuwait), at, written, audited, setAside, ok, reason}, pushed every run.
+- waiting.js (GitHub Action, 16:07 Kuwait) reads it: no heartbeat today → «جهازك ما اشتغل اليوم»; failed → «جهازك اشتغل وفشل: <reason>»; else the waiting counts. Nothing waiting = no message.
