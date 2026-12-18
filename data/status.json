@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-14T11:49:09.173Z",
-  "nextScheduledRun": "2026-12-15 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-18T08:43:20.422Z",
+  "nextScheduledRun": "2026-12-19 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 236,
+    "total": 249,
     "byLang": {
-      "ar": 236
+      "ar": 249
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 753,
+  "videosOnR2": 757,
   "openRouterSpendUsd": {
-    "total": 15.3,
-    "last30Days": 1.111
+    "total": 15.686,
+    "last30Days": 1.177
   },
   "keyCreditLeftUsd": {
-    "usd": 33.49,
+    "usd": 33.1,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-14T11:49:09.173Z",
+    "at": "2026-12-18T08:43:20.422Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 370,
+    "ms": 67,
     "up": true
   },
   "alerts": {},
@@ -47,25 +47,33 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-14",
-    "at": "2026-12-14T10:41:11.274Z",
-    "published": [],
-    "merged": [],
-    "queueLeft": 8,
-    "queueNotAudited": 8,
+    "day": "2026-12-18",
+    "at": "2026-12-18T08:43:20.223Z",
+    "published": [
+      {
+        "title": "سيارتي واقفة وما تمشي، زيتها يخرب؟ 3 أشياء لازم تعرفها",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D9%88%D8%A7%D9%82%D9%81%D8%A9-%D8%B2%D9%8A%D8%AA%D9%87%D8%A7-%D9%8A%D8%AE%D8%B1%D8%A8/"
+      },
+      {
+        "title": "مكيف سيارتي يطلع صوت: الكمبريسر تبديل ولا تصليح؟ 4 نقاط",
+        "url": "https://alsuhaiby.com/%D9%85%D9%83%D9%8A%D9%81-%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D9%8A%D8%B7%D9%84%D8%B9-%D8%B5%D9%88%D8%AA-%D8%A7%D9%84%D9%83%D9%85%D8%A8%D8%B1%D9%8A%D8%B3%D8%B1/"
+      }
+    ],
+    "merged": [
+      "7719216210180672788 → سيارتي-تتأخر-بالتشغيل-وتمغط"
+    ],
+    "queueLeft": 0,
+    "queueNotAudited": 0,
     "newQueued": 0,
-    "archiveLeft": 4,
-    "costTodayUsd": 0.067,
+    "archiveLeft": 0,
+    "costTodayUsd": 0.079,
     "costGuard": null,
-    "errors": [
-      "new video 7718860974974864660: Unexpected end of JSON input",
-      "new video 7718856016863104276: Unexpected end of JSON input"
-    ]
+    "errors": []
   },
-  "queueWaiting": 10,
+  "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 753,
-  "archiveLeft": 7,
+  "videosAnalyzed": 757,
+  "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
     "updatedAt": "2026-12-18T08:21:10.287Z",
