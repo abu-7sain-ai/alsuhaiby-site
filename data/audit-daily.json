@@ -1,8 +1,8 @@
 {
-  "lastAccrual": "2026-12-16",
   "owed": 0,
-  "lastDoneDate": "2026-12-16",
+  "lastDoneDate": "2026-12-18",
   "done": true,
-  "startedAt": "2026-12-06T05:08:15.181Z",
-  "alertedDate": "2026-12-06"
+  "startedAt": "2026-12-16T06:29:45.507Z",
+  "alertedDate": "2026-12-06",
+  "lastAccrual": "2026-12-18"
 }

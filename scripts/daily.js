@@ -80,6 +80,16 @@ async function newVideos() {
   return posts;
 }
 
+// A model reply that is cut or is not valid JSON gets ONE more try in the cloud before the video is handed to the PC (owner, 2026-12-18).
+const cutReply = (e) => /JSON|Unexpected end|Unexpected token|is not valid/i.test(String(e?.message || e));
+async function retryCut(fn, label) {
+  try { return await fn(); } catch (e) {
+    if (!cutReply(e)) throw e;
+    log(`  ${label}: the model reply was cut or invalid (${String(e.message).slice(0, 80)}) — one retry`);
+    return await fn();
+  }
+}
+
 async function handleNew(p, maxNew) {
   // add to the shared library first, so the night run knows it even if the cloud cannot finish it
   const lib = readJson(LIBRARY, { videos: [] });
@@ -96,12 +106,12 @@ async function handleNew(p, maxNew) {
   const v = videoIndex().get(p.id);
   try { download(v); } catch (e) {
     setLedger(p.id, { status: 'failed', tries: 0, reason: `cloud download: ${e.message.slice(0, 200)}`, line: 'cloud' });
-    errors.push(`new video ${p.id}: download failed in the cloud — the night run will take it`);
+    errors.push(`new video ${p.id}: download failed in the cloud (no retry) — the PC task will take it today`);
     return null;
   }
   if (!(await moneyOk())) return null;
-  const an = await analyze(v, { script: 'daily' });
-  const d = await decide({ v, an, script: 'daily' });
+  const an = await retryCut(() => analyze(v, { script: 'daily' }), `${v.id} analyze`);
+  const d = await retryCut(() => decide({ v, an, script: 'daily' }), `${v.id} decide`);
   if (d.decision === 'skip') { setLedger(v.id, { status: 'skipped', reason: d.reason, line: 'cloud' }); return { kind: 'skipped', id: v.id }; }
   if (d.decision === 'duplicate') {
     mergeInto(d.page, v, an);
@@ -110,10 +120,10 @@ async function handleNew(p, maxNew) {
   }
   if (!(await moneyOk())) return null;
   const key = `tk-${v.id}`;
-  const draft = readJson(cachePath(v, 'write.ar'), null) || await writeArticle({ key, id: v.id, an, v, script: 'daily' });
+  const draft = readJson(cachePath(v, 'write.ar'), null) || await retryCut(() => writeArticle({ key, id: v.id, an, v, script: 'daily' }), `${v.id} write`);
   writeJson(cachePath(v, 'write.ar'), draft);
   if (!(await moneyOk())) return null;
-  const { review, final } = await reviewArticle({ key, id: v.id, an, draft, script: 'daily' });
+  const { review, final } = await retryCut(() => reviewArticle({ key, id: v.id, an, draft, script: 'daily' }), `${v.id} review`);
   writeJson(cachePath(v, 'review.ar'), review);
   writeJson(cachePath(v, 'final.ar'), final);
   const slug = queuePage(v, final);
@@ -142,7 +152,11 @@ try {
       if (r?.kind === 'queued') result.newQueued.push(r);
       if (r?.kind === 'merged') result.merged.push(r);
       if (r?.kind === 'skipped') result.skipped.push(r);
-    } catch (e) { errors.push(`new video ${p.id}: ${e.message.slice(0, 150)}`); }
+    } catch (e) {
+      errors.push(`new video ${p.id}: ${e.message.slice(0, 150)}`);
+      // hand it to the PC: its ledger entry says why, so night.js (PC task) takes it the same day
+      if (!loadLedger()[p.id]) setLedger(p.id, { status: 'failed', tries: 0, reason: `cloud: ${e.message.slice(0, 200)}`, line: 'cloud' });
+    }
   }
   if (fresh.length > MAX_NEW) log(`  ${fresh.length - MAX_NEW} more new videos wait for tomorrow`);
 

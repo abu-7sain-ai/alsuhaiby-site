@@ -110,7 +110,8 @@ if (!DRY) cleanStart();
 let todo = remaining().sort((a, b) => b.views - a.views);
 if (A.ids) { const want = String(A.ids).split(','); todo = todo.filter((v) => want.includes(v.id)); }
 const ledger0 = loadLedger();
-todo = todo.filter((v) => ledger0[v.id]?.status !== 'failed'); // NEVER WAIT (2026-11-11): a video that failed once is never retried automatically
+// NEVER WAIT (2026-11-11): a video that failed once is never retried automatically — EXCEPT one the cloud handed to this PC (line «cloud», 2026-12-18)
+todo = todo.filter((v) => ledger0[v.id]?.status !== 'failed' || ledger0[v.id]?.line === 'cloud');
 { const data = publishData(); const blocked = todo.filter((v) => !checkPublishable(v.id, data, { needFile: false }).ok);
   if (blocked.length) console.log(`night: ${blocked.length} video(s) left out — incomplete data, never published: ${blocked.map((v) => v.id).slice(0, 10).join(', ')}${blocked.length > 10 ? ' …' : ''}`);
   todo = todo.filter((v) => !blocked.includes(v)); }
@@ -124,7 +125,8 @@ if (DRY) {
 
 // ---- run state -----------------------------------------------------------------------------------------------------------
 const done = { queued: [], merged: [], skipped: [], held: [], failed: [], discarded: [] }; // failed = «معلّقة» (deferred): { id, step, reason }
-const VIDEO_CAP_MS = Number(A['video-cap'] ?? 15) * 60e3; // owner (2026-11-11): 15 minutes per video, then it is set aside
+const RETRY1 = !!A['retry-once']; // the daily PC task: one retry per video, then it is set aside (owner, 2026-12-18)
+const VIDEO_CAP_MS = Number(A['video-cap'] ?? 15) * 60e3 * (RETRY1 ? 2 : 1); // owner (2026-11-11): 15 minutes per video, then it is set aside
 const stepOf = new Map(); // id → the step it is on (for the «معلّقة» list)
 const timings = []; // { id, startedAt, minutes, result }
 let stopReason = '', stopKind = '', backoff = 0, failStreak = 0, netStreak = 0, started = 0, sitePending = 0;
@@ -259,7 +261,12 @@ async function worker(w) {
     try {
       // the 15-minute cap: the video's Claude calls are ended, its files set aside, and the worker takes the next video
       let capTimer;
-      const job = handle(v);
+      const job = RETRY1 ? handle(v).catch(async (e) => {
+        if (e instanceof StopError || e instanceof ClaudeLimitError || e instanceof RateLimitError || e instanceof SkipError || e instanceof MachineStopError || runFlags.stopping) throw e;
+        console.warn(`  ↻ ${v.id}: ${e.message.slice(0, 120)} — one retry`);
+        inflight.delete(v.id); discard(v.id, 'retry');
+        return handle(v);
+      }) : handle(v);
       job.catch(() => {}); // after the cap, the cut-off job only ends with an error; nothing waits for it
       await Promise.race([job, new Promise((_, rej) => { capTimer = setTimeout(() => { runFlags.aborted.add(v.id); killFor(v.id); rej(new SkipError(`over ${VIDEO_CAP_MS / 60e3} minutes (something stalled)`, stepOf.get(v.id))); }, VIDEO_CAP_MS); })]).finally(() => clearTimeout(capTimer));
       failStreak = 0; netStreak = 0;
