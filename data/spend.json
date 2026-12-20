@@ -1,5 +1,5 @@
 {
-  "totalUsd": 15.740839,
+  "totalUsd": 15.772726,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -47400,6 +47400,24 @@
       "completionTokens": 311,
       "costUsd": 0,
       "subscriptionUsdEquivalent": 0.375636
+    },
+    {
+      "at": "2026-12-20T01:51:41.037Z",
+      "script": "daily",
+      "label": "7721058897997352213 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 5833,
+      "completionTokens": 1774,
+      "costUsd": 0.01102725
+    },
+    {
+      "at": "2026-12-20T01:51:45.984Z",
+      "script": "daily",
+      "label": "7721058897997352213 dedup",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 25853,
+      "completionTokens": 392,
+      "costUsd": 0.02085975
     }
   ]
 }
