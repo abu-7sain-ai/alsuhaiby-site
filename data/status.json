@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-20T01:51:54.376Z",
-  "nextScheduledRun": "2026-12-21 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-21T02:03:04.687Z",
+  "nextScheduledRun": "2026-12-22 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 249,
     "byLang": {
@@ -14,20 +14,20 @@
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 759,
+  "videosOnR2": 760,
   "openRouterSpendUsd": {
-    "total": 15.773,
-    "last30Days": 1.232
+    "total": 15.982,
+    "last30Days": 1.416
   },
   "keyCreditLeftUsd": {
-    "usd": 33.05,
+    "usd": 32.95,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-20T01:51:54.376Z",
+    "at": "2026-12-21T02:03:04.687Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 151,
+    "ms": 270,
     "up": true
   },
   "alerts": {},
@@ -47,24 +47,21 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-20",
-    "at": "2026-12-20T01:51:54.182Z",
+    "day": "2026-12-21",
+    "at": "2026-12-21T02:03:04.331Z",
     "published": [],
-    "merged": [
-      "7721058897997352213 → أبدل-زيت-القير-ولا-لا",
-      "7720711239302663444 → صوت-رجفة-البريك-السفايف-تبي-تبديل"
-    ],
-    "queueLeft": 0,
-    "queueNotAudited": 0,
-    "newQueued": 0,
+    "merged": [],
+    "queueLeft": 1,
+    "queueNotAudited": 1,
+    "newQueued": 1,
     "archiveLeft": 0,
-    "costTodayUsd": 0.032,
+    "costTodayUsd": 0.209,
     "costGuard": null,
     "errors": []
   },
-  "queueWaiting": 0,
+  "queueWaiting": 1,
   "publishPerDay": 7,
-  "videosAnalyzed": 759,
+  "videosAnalyzed": 760,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",

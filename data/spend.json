@@ -1,5 +1,5 @@
 {
-  "totalUsd": 15.772726,
+  "totalUsd": 15.981616,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -47418,6 +47418,60 @@
       "promptTokens": 25853,
       "completionTokens": 392,
       "costUsd": 0.02085975
+    },
+    {
+      "at": "2026-12-21T02:00:09.762Z",
+      "script": "daily",
+      "label": "7721445491338267924 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 5562,
+      "completionTokens": 1795,
+      "costUsd": 0.01090275
+    },
+    {
+      "at": "2026-12-21T02:00:16.170Z",
+      "script": "daily",
+      "label": "7721445491338267924 dedup",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 25763,
+      "completionTokens": 496,
+      "costUsd": 0.02118225
+    },
+    {
+      "at": "2026-12-21T02:00:58.589Z",
+      "script": "daily",
+      "label": "tk-7721445491338267924 write",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 1866,
+      "completionTokens": 3752,
+      "costUsd": 0.0154695
+    },
+    {
+      "at": "2026-12-21T02:01:49.815Z",
+      "script": "daily",
+      "label": "tk-7721445491338267924 write (resize 1)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 4672,
+      "completionTokens": 4896,
+      "costUsd": 0.021864
+    },
+    {
+      "at": "2026-12-21T02:02:23.949Z",
+      "script": "daily",
+      "label": "tk-7721445491338267924 review pass1",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 8193,
+      "completionTokens": 5340,
+      "costUsd": 0.069786
+    },
+    {
+      "at": "2026-12-21T02:02:55.798Z",
+      "script": "daily",
+      "label": "tk-7721445491338267924 review pass2",
+      "model": "anthropic/claude-sonnet-5.5",
+      "promptTokens": 7578,
+      "completionTokens": 5453,
+      "costUsd": 0.069686
     }
   ]
 }
