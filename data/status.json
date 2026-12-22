@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-21T02:03:04.687Z",
-  "nextScheduledRun": "2026-12-22 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-22T03:53:04.953Z",
+  "nextScheduledRun": "2026-12-23 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 249,
+    "total": 250,
     "byLang": {
-      "ar": 249
+      "ar": 250
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 760,
+  "videosOnR2": 761,
   "openRouterSpendUsd": {
-    "total": 15.982,
-    "last30Days": 1.416
+    "total": 16.015,
+    "last30Days": 1.397
   },
   "keyCreditLeftUsd": {
-    "usd": 32.95,
+    "usd": 32.81,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-21T02:03:04.687Z",
+    "at": "2026-12-22T03:53:04.953Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 270,
+    "ms": 190,
     "up": true
   },
   "alerts": {},
@@ -47,21 +47,28 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-21",
-    "at": "2026-12-21T02:03:04.331Z",
-    "published": [],
-    "merged": [],
-    "queueLeft": 1,
-    "queueNotAudited": 1,
-    "newQueued": 1,
+    "day": "2026-12-22",
+    "at": "2026-12-22T03:53:04.717Z",
+    "published": [
+      {
+        "title": "سيارتي ترجف بعد التصفية: 4 أسباب خلت المكينة تصير أسوأ",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B1%D8%AC%D9%81-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8/"
+      }
+    ],
+    "merged": [
+      "7721848125052275989 → الماي-يدخل-من-فتحة-السقف"
+    ],
+    "queueLeft": 0,
+    "queueNotAudited": 0,
+    "newQueued": 0,
     "archiveLeft": 0,
-    "costTodayUsd": 0.209,
+    "costTodayUsd": 0.033,
     "costGuard": null,
     "errors": []
   },
-  "queueWaiting": 1,
+  "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 760,
+  "videosAnalyzed": 761,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
