@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-22T03:53:04.953Z",
-  "nextScheduledRun": "2026-12-23 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-23T03:18:04.106Z",
+  "nextScheduledRun": "2026-12-24 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 250,
     "byLang": {
@@ -14,20 +14,20 @@
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 761,
+  "videosOnR2": 762,
   "openRouterSpendUsd": {
-    "total": 16.015,
-    "last30Days": 1.397
+    "total": 16.053,
+    "last30Days": 1.436
   },
   "keyCreditLeftUsd": {
-    "usd": 32.81,
+    "usd": 32.77,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-22T03:53:04.953Z",
+    "at": "2026-12-23T03:18:04.106Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 190,
+    "ms": 161,
     "up": true
   },
   "alerts": {},
@@ -47,28 +47,23 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-22",
-    "at": "2026-12-22T03:53:04.717Z",
-    "published": [
-      {
-        "title": "سيارتي ترجف بعد التصفية: 4 أسباب خلت المكينة تصير أسوأ",
-        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D8%AA%D8%B1%D8%AC%D9%81-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8/"
-      }
-    ],
+    "day": "2026-12-23",
+    "at": "2026-12-23T03:18:03.896Z",
+    "published": [],
     "merged": [
-      "7721848125052275989 → الماي-يدخل-من-فتحة-السقف"
+      "7722178012367670534 → زيت-المكينة-ينقص-بدون-تسريب"
     ],
     "queueLeft": 0,
     "queueNotAudited": 0,
     "newQueued": 0,
     "archiveLeft": 0,
-    "costTodayUsd": 0.033,
+    "costTodayUsd": 0.038,
     "costGuard": null,
     "errors": []
   },
   "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 761,
+  "videosAnalyzed": 762,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
