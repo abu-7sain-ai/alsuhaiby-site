@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-25T03:01:35.342Z",
-  "nextScheduledRun": "2026-12-26 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-26T03:00:21.987Z",
+  "nextScheduledRun": "2026-12-27 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 250,
     "byLang": {
@@ -16,18 +16,18 @@
   "videosProcessed": 50,
   "videosOnR2": 764,
   "openRouterSpendUsd": {
-    "total": 16.128,
-    "last30Days": 1.459
+    "total": 16.276,
+    "last30Days": 1.578
   },
   "keyCreditLeftUsd": {
-    "usd": 32.71,
+    "usd": 32.56,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-25T03:01:35.342Z",
+    "at": "2026-12-26T03:00:21.987Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 171,
+    "ms": 236,
     "up": true
   },
   "alerts": {},
@@ -47,24 +47,24 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-25",
-    "at": "2026-12-25T03:01:35.126Z",
+    "day": "2026-12-26",
+    "at": "2026-12-26T03:00:21.611Z",
     "published": [],
-    "merged": [
-      "7722935333234511124 → شنو-لازم-أشيك-عليه-سيارتي"
-    ],
+    "merged": [],
     "queueLeft": 0,
     "queueNotAudited": 0,
     "newQueued": 0,
-    "archiveLeft": 0,
-    "costTodayUsd": 0.044,
+    "archiveLeft": 1,
+    "costTodayUsd": 0.148,
     "costGuard": null,
-    "errors": []
+    "errors": [
+      "new video 7723299698060070165: Expected ',' or ']' after array element in JSON at position 7595 (line 32 column 6)"
+    ]
   },
   "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 764,
-  "archiveLeft": 6,
+  "videosAnalyzed": 765,
+  "archiveLeft": 7,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
     "updatedAt": "2026-12-18T08:21:10.287Z",

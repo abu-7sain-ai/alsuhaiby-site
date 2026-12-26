@@ -1,5 +1,5 @@
 {
-  "totalUsd": 16.128412,
+  "totalUsd": 16.275927,
   "calls": [
     {
       "at": "2026-11-05T21:19:33.744Z",
@@ -47622,6 +47622,51 @@
       "promptTokens": 26262,
       "completionTokens": 774,
       "costUsd": 0.006253875
+    },
+    {
+      "at": "2026-12-26T02:56:18.619Z",
+      "script": "daily",
+      "label": "7723299698060070165 analyze",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 3465,
+      "completionTokens": 2339,
+      "costUsd": 0.01137
+    },
+    {
+      "at": "2026-12-26T02:56:27.135Z",
+      "script": "daily",
+      "label": "7723299698060070165 dedup",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 25703,
+      "completionTokens": 702,
+      "costUsd": 0.02190975
+    },
+    {
+      "at": "2026-12-26T02:58:41.064Z",
+      "script": "daily",
+      "label": "tk-7723299698060070165 write",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 1660,
+      "completionTokens": 11996,
+      "costUsd": 0.04623
+    },
+    {
+      "at": "2026-12-26T02:59:12.620Z",
+      "script": "daily",
+      "label": "tk-7723299698060070165 write",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 1660,
+      "completionTokens": 4953,
+      "costUsd": 0.01981875
+    },
+    {
+      "at": "2026-12-26T03:00:21.590Z",
+      "script": "daily",
+      "label": "tk-7723299698060070165 write (resize 1)",
+      "model": "google/gemini-3.8-flash",
+      "promptTokens": 4269,
+      "completionTokens": 11996,
+      "costUsd": 0.04818675
     }
   ]
 }
