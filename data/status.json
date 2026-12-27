@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-26T03:00:21.987Z",
-  "nextScheduledRun": "2026-12-27 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-27T02:33:11.689Z",
+  "nextScheduledRun": "2026-12-28 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 250,
+    "total": 251,
     "byLang": {
-      "ar": 250
+      "ar": 251
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 764,
+  "videosOnR2": 765,
   "openRouterSpendUsd": {
-    "total": 16.276,
-    "last30Days": 1.578
+    "total": 16.398,
+    "last30Days": 1.67
   },
   "keyCreditLeftUsd": {
-    "usd": 32.56,
+    "usd": 32.44,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-26T03:00:21.987Z",
+    "at": "2026-12-27T02:33:11.689Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 236,
+    "ms": 213,
     "up": true
   },
   "alerts": {},
@@ -47,23 +47,28 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-26",
-    "at": "2026-12-26T03:00:21.611Z",
-    "published": [],
+    "day": "2026-12-27",
+    "at": "2026-12-27T02:33:11.339Z",
+    "published": [
+      {
+        "title": "سيارتي ما تشتغل الصبح بالبرد وأدق سلف ورا سلف: 4 نصايح",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A-%D9%85%D8%A7-%D8%AA%D8%B4%D8%AA%D8%BA%D9%84-%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D8%AF-%D8%B3%D9%84%D9%81/"
+      }
+    ],
     "merged": [],
     "queueLeft": 0,
     "queueNotAudited": 0,
     "newQueued": 0,
     "archiveLeft": 1,
-    "costTodayUsd": 0.148,
+    "costTodayUsd": 0.122,
     "costGuard": null,
     "errors": [
-      "new video 7723299698060070165: Expected ',' or ']' after array element in JSON at position 7595 (line 32 column 6)"
+      "new video 7723688730975833365: Unexpected end of JSON input"
     ]
   },
   "queueWaiting": 0,
   "publishPerDay": 7,
-  "videosAnalyzed": 765,
+  "videosAnalyzed": 766,
   "archiveLeft": 7,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
