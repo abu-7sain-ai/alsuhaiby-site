@@ -5,8 +5,8 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-28T02:48:34.333Z",
-  "nextScheduledRun": "2026-12-29 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2026-12-29T04:41:40.184Z",
+  "nextScheduledRun": "2026-12-30 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
     "total": 252,
     "byLang": {
@@ -14,20 +14,20 @@
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 766,
+  "videosOnR2": 768,
   "openRouterSpendUsd": {
-    "total": 16.451,
-    "last30Days": 1.694
+    "total": 16.692,
+    "last30Days": 1.884
   },
   "keyCreditLeftUsd": {
-    "usd": 32.38,
+    "usd": 32.25,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-28T02:48:34.333Z",
+    "at": "2026-12-29T04:41:40.184Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 212,
+    "ms": 118,
     "up": true
   },
   "alerts": {},
@@ -47,29 +47,24 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-28",
-    "at": "2026-12-28T02:48:34.075Z",
-    "published": [
-      {
-        "title": "السكان صار ثقيل فجأة وطلعت لمبة EPS: خطوتين للحل",
-        "url": "https://alsuhaiby.com/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86-%D8%B5%D8%A7%D8%B1-%D8%AB%D9%82%D9%8A%D9%84-%D9%81%D8%AC%D8%A3%D8%A9/"
-      }
+    "day": "2026-12-29",
+    "at": "2026-12-29T04:41:40.017Z",
+    "published": [],
+    "merged": [
+      "7724035897217371412 → حرارة-سيارتي-تتغير-بلف-الحرارة"
     ],
-    "merged": [],
-    "queueLeft": 0,
-    "queueNotAudited": 0,
-    "newQueued": 0,
-    "archiveLeft": 1,
-    "costTodayUsd": 0.053,
+    "queueLeft": 1,
+    "queueNotAudited": 1,
+    "newQueued": 1,
+    "archiveLeft": 0,
+    "costTodayUsd": 0.24,
     "costGuard": null,
-    "errors": [
-      "new video 7724035897217371412: Unexpected end of JSON input"
-    ]
+    "errors": []
   },
-  "queueWaiting": 0,
+  "queueWaiting": 1,
   "publishPerDay": 7,
-  "videosAnalyzed": 767,
-  "archiveLeft": 7,
+  "videosAnalyzed": 768,
+  "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
     "updatedAt": "2026-12-18T08:21:10.287Z",
