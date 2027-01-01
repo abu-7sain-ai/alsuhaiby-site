@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2026-12-31T03:44:30.822Z",
-  "nextScheduledRun": "2027-01-01 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2027-01-01T03:49:12.742Z",
+  "nextScheduledRun": "2027-01-02 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 253,
+    "total": 254,
     "byLang": {
-      "ar": 253
+      "ar": 254
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 770,
+  "videosOnR2": 771,
   "openRouterSpendUsd": {
-    "total": 17.015,
-    "last30Days": 2.181
+    "total": 17.239,
+    "last30Days": 2.377
   },
   "keyCreditLeftUsd": {
-    "usd": 31.88,
+    "usd": 31.68,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2026-12-31T03:44:30.822Z",
+    "at": "2027-01-01T03:49:12.742Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 77,
+    "ms": 206,
     "up": true
   },
   "alerts": {},
@@ -47,23 +47,26 @@
     }
   },
   "lastDaily": {
-    "day": "2026-12-31",
-    "at": "2026-12-31T03:44:30.697Z",
-    "published": [],
-    "merged": [
-      "7724762844343880980 → علامات-تلف-سير-المكينة"
+    "day": "2027-01-01",
+    "at": "2027-01-01T03:49:12.489Z",
+    "published": [
+      {
+        "title": "ليش السيارة ما تطفي عند الإشارة على D: سببين",
+        "url": "https://alsuhaiby.com/%D9%84%D9%8A%D8%B4-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D8%A7-%D8%AA%D8%B7%D9%81%D9%8A-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%A7%D8%B4%D8%A7%D8%B1%D8%A9/"
+      }
     ],
+    "merged": [],
     "queueLeft": 1,
     "queueNotAudited": 1,
     "newQueued": 1,
     "archiveLeft": 0,
-    "costTodayUsd": 0.268,
+    "costTodayUsd": 0.224,
     "costGuard": null,
     "errors": []
   },
   "queueWaiting": 1,
   "publishPerDay": 7,
-  "videosAnalyzed": 770,
+  "videosAnalyzed": 771,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
