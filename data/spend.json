@@ -48421,6 +48421,56 @@
       "promptTokens": 7135,
       "completionTokens": 3070,
       "costUsd": 0.04497
+    },
+    {
+      "at": "2027-01-02T04:58:21.519Z",
+      "script": "audit",
+      "label": "7725884475183336724 audit",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 7533,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.240148
+    },
+    {
+      "at": "2027-01-02T04:58:25.547Z",
+      "script": "audit",
+      "label": "7725884475183336724 complete",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 112,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.053664
+    },
+    {
+      "at": "2027-01-02T04:58:28.637Z",
+      "script": "audit",
+      "label": "7725884475183336724 map",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 53,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.03282
+    },
+    {
+      "at": "2027-01-02T04:58:46.846Z",
+      "script": "audit",
+      "label": "7725884475183336724 sweep",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 1833,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.097428
+    },
+    {
+      "at": "2027-01-02T04:58:51.648Z",
+      "script": "audit",
+      "label": "7725884475183336724 coherence",
+      "model": "claude-cli (subscription)",
+      "promptTokens": 2,
+      "completionTokens": 195,
+      "costUsd": 0,
+      "subscriptionUsdEquivalent": 0.050916
     }
   ]
 }
