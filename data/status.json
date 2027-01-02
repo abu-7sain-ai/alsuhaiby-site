@@ -5,29 +5,29 @@
     "at": "2026-11-10T17:55:59.229Z",
     "ok": true
   },
-  "updatedAt": "2027-01-01T03:49:12.742Z",
-  "nextScheduledRun": "2027-01-02 02:00 Kuwait (GitHub Actions, daily)",
+  "updatedAt": "2027-01-02T03:26:14.921Z",
+  "nextScheduledRun": "2027-01-03 02:00 Kuwait (GitHub Actions, daily)",
   "pagesPublished": {
-    "total": 254,
+    "total": 255,
     "byLang": {
-      "ar": 254
+      "ar": 255
     }
   },
   "videosProcessed": 50,
-  "videosOnR2": 771,
+  "videosOnR2": 772,
   "openRouterSpendUsd": {
-    "total": 17.239,
-    "last30Days": 2.377
+    "total": 17.572,
+    "last30Days": 2.652
   },
   "keyCreditLeftUsd": {
-    "usd": 31.68,
+    "usd": 31.36,
     "source": "key limit"
   },
   "siteHealth": {
-    "at": "2027-01-01T03:49:12.742Z",
+    "at": "2027-01-02T03:26:14.921Z",
     "url": "https://alsuhaiby.com/",
     "httpStatus": 200,
-    "ms": 206,
+    "ms": 153,
     "up": true
   },
   "alerts": {},
@@ -47,12 +47,12 @@
     }
   },
   "lastDaily": {
-    "day": "2027-01-01",
-    "at": "2027-01-01T03:49:12.489Z",
+    "day": "2027-01-02",
+    "at": "2027-01-02T03:26:14.728Z",
     "published": [
       {
-        "title": "ليش السيارة ما تطفي عند الإشارة على D: سببين",
-        "url": "https://alsuhaiby.com/%D9%84%D9%8A%D8%B4-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D8%A7-%D8%AA%D8%B7%D9%81%D9%8A-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%A7%D8%B4%D8%A7%D8%B1%D8%A9/"
+        "title": "سيارة الهايبرد ما توفر بانزين معاك: 3 أمور انتبه لها",
+        "url": "https://alsuhaiby.com/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%87%D8%A7%D9%8A%D8%A8%D8%B1%D8%AF-%D9%85%D8%A7-%D8%AA%D9%88%D9%81%D8%B1-%D8%A8%D8%A7%D9%86%D8%B2%D9%8A%D9%86/"
       }
     ],
     "merged": [],
@@ -60,13 +60,13 @@
     "queueNotAudited": 1,
     "newQueued": 1,
     "archiveLeft": 0,
-    "costTodayUsd": 0.224,
+    "costTodayUsd": 0.333,
     "costGuard": null,
     "errors": []
   },
   "queueWaiting": 1,
   "publishPerDay": 7,
-  "videosAnalyzed": 771,
+  "videosAnalyzed": 772,
   "archiveLeft": 6,
   "lastNight": {
     "startedAt": "2026-12-18T08:13:10.348Z",
